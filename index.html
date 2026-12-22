@@ -389,29 +389,25 @@
       padding: 0 26px 0 9px;
       border-radius: 8px;
       border: 1px solid var(--border);
-      background: var(--bg-surface);
+      background-color: var(--bg-surface);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 8px center;
       color: var(--text-primary);
       font-size: 12.5px;
       font-weight: 600;
       appearance: none;
       -webkit-appearance: none;
+      -moz-appearance: none;
       outline: none;
+      white-space: nowrap;
+      overflow: hidden;
       text-overflow: ellipsis;
     }
 
     .ctx-select:focus {
       border-color: var(--brand-accent);
       box-shadow: 0 0 0 2px var(--brand-soft);
-    }
-
-    .ctx-select-arrow {
-      position: absolute;
-      right: 8px;
-      top: 50%;
-      transform: translateY(-50%);
-      pointer-events: none;
-      color: var(--text-muted);
-      font-size: 10px;
     }
 
     .ctx-meta {
@@ -575,12 +571,9 @@
     }
 
     .chip-row.single-line {
-      flex-wrap: nowrap;
-      overflow-x: auto;
-      scrollbar-width: none;
+      flex-wrap: wrap;
       padding: 1px;
     }
-    .chip-row.single-line::-webkit-scrollbar { display: none; }
 
     .filter-chip {
       border: 1px solid var(--border);
@@ -1047,11 +1040,24 @@
       padding: 0 10px;
       border-radius: 8px;
       border: 1px solid var(--border);
-      background: var(--bg-surface);
+      background-color: var(--bg-surface);
       color: var(--text-primary);
       font-size: 13.5px;
       font-weight: 500;
       outline: none;
+    }
+
+    select.ctrl {
+      appearance: none;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      padding-right: 26px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 8px center;
     }
 
     .ctrl:focus {
@@ -1422,7 +1428,15 @@
       }
 
       .form-grid { gap: 7px; }
+      .field.mob-full { grid-column: 1 / -1; }
       .ctrl { height: 33px; font-size: 13px; padding: 0 8px; }
+      select.ctrl { padding-right: 24px; }
+      .chip-row.single-line {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+      .chip-row.single-line::-webkit-scrollbar { display: none; }
       .kpi-strip { gap: 6px; margin-bottom: 7px; }
       .kpi-box { padding: 6px 5px; }
       .kpi-num { font-size: 15px; }
@@ -1525,7 +1539,6 @@
             <option value="P1_ALL">🎯 射箭 / 射擊（P1 賽內外皆禁）</option>
             <option value="P1_IC">⛳ 高爾夫 / 撞球 / 飛鏢 / 賽車 / 水中（P1 賽內禁）</option>
           </select>
-          <span class="ctx-select-arrow">▼</span>
         </div>
       </div>
       <div class="ctx-meta" id="ctxMeta">
@@ -1648,9 +1661,9 @@
       <!-- TAB 3: 臨床計算與檢核工具 (S9 Washout / S3 Inhaler / TUE & IV M2.2) -->
       <section class="tab-view" id="tab-calc" aria-label="洗脫與劑量工具">
         <div class="subtab-bar" id="calcSubtabs">
-          <button class="subtab-btn active" data-calc="s9">⏱️ S9 類固醇洗脫期</button>
-          <button class="subtab-btn" data-calc="s3">💨 S3 吸入劑上限</button>
-          <button class="subtab-btn" data-calc="tue">💉 M2.2 輸液與 TUE</button>
+          <button class="subtab-btn active" data-calc="s9">⏱️ S9 洗脫期</button>
+          <button class="subtab-btn" data-calc="s3">💨 S3 吸入劑</button>
+          <button class="subtab-btn" data-calc="tue">💉 輸液與 TUE</button>
         </div>
 
         <div class="panel" style="flex:1 1 auto;min-height:0;">
@@ -1658,7 +1671,7 @@
             <!-- S9 Washout Calculator -->
             <div id="calc-s9" class="calc-pane">
               <div class="form-grid" style="margin-bottom:10px;">
-                <div class="field">
+                <div class="field mob-full">
                   <label for="s9Drug">類固醇成分</label>
                   <select id="s9Drug" class="ctrl">
                     <option value="prednisolone">Prednisolone / Prednisone（普立朗/康速龍）</option>
@@ -1669,7 +1682,7 @@
                     <option value="hydrocortisone">Hydrocortisone / 其他一般類固醇</option>
                   </select>
                 </div>
-                <div class="field">
+                <div class="field mob-full">
                   <label for="s9Route">給藥途徑</label>
                   <select id="s9Route" class="ctrl">
                     <option value="oral">口服（含口內膏／舌下）</option>
@@ -1691,6 +1704,15 @@
                 </div>
               </div>
               <div id="s9ResultBox"></div>
+              <div class="sec-card" style="margin-top:8px;margin-bottom:0;">
+                <div class="sec-title"><span>📌 WADA 2027 類固醇最短洗脫期速查</span><span class="tag-2027">2027 陰道允許</span></div>
+                <div class="meta-kv-grid" style="font-size:11.5px;">
+                  <div class="meta-kv"><span class="meta-k">口服／直腸（一般 vs Triamcinolone）</span><span class="meta-v">3 天 ／ 10 天</span></div>
+                  <div class="meta-kv"><span class="meta-k">局部關節注射（一般 vs Pred/Triam）</span><span class="meta-v">3 天 ／ 10 天</span></div>
+                  <div class="meta-kv"><span class="meta-k">肌肉注射 IM（一般 / Pred / Triam）</span><span class="meta-v">5 天 ／ 10 天 ／ 60 天</span></div>
+                  <div class="meta-kv"><span class="meta-k">外用／吸入／鼻眼耳／陰道(2027新)</span><span class="meta-v" style="color:var(--st-ok);">0 天（免洗脫・免 TUE）</span></div>
+                </div>
+              </div>
             </div>
 
             <!-- S3 Inhaler Limit Checker -->
@@ -2052,15 +2074,16 @@
       const sport = state.sport;
 
       if (sc === 'PROHIBITED_ALL') {
-        return { cls: 'ALL', badge: '🔴 任何時候禁用', short: '禁用', action: '不可使用（須事前申請 TUE 或改用安全替代藥）' };
+        return { cls: 'ALL', bucket: 'banned', badge: '🔴 任何時候禁用', short: '禁用', action: '不可使用（須事前申請 TUE 或改用安全替代藥）' };
       }
       if (sc === 'PROHIBITED_IC') {
         if (period === 'IC') {
-          return { cls: 'IC', badge: '🟠 賽內禁用', short: '賽內禁用', action: '比賽期間禁用！須申請 TUE 或依洗脫期提前停藥' };
+          return { cls: 'IC', bucket: 'banned', badge: '🟠 賽內禁用', short: '賽內禁用', action: '比賽期間禁用！須申請 TUE 或依洗脫期提前停藥' };
         }
         const isS9 = (drug.wada || '').includes('S9');
         return {
-          cls: 'COND',
+          cls: isS9 ? 'COND' : 'OK',
+          bucket: isS9 ? 'cond' : 'ok',
           badge: isS9 ? '🟡 賽外允許(須算洗脫期)' : '🟢 賽外允許(賽內禁用)',
           short: '賽外允許',
           action: isS9 ? '賽外允許，但賽前須依 S9 給藥途徑保留 3–60 天洗脫期！' : '目前為賽外期間允許，但進入賽內（賽前一日 23:59）即屬禁用'
@@ -2069,31 +2092,31 @@
       if (sc === 'CONDITIONAL') {
         const isS3 = (drug.wada || '').includes('S3');
         if (isS3) {
-          return { cls: 'COND', badge: '🟡 限吸入劑量上限', short: '限劑量允許', action: '吸入途徑未逾 WADA 2027 上限則允許；切勿併用 S5 利尿劑' };
+          return { cls: 'COND', bucket: 'cond', badge: '🟡 限吸入劑量上限', short: '限劑量允許', action: '吸入途徑未逾 WADA 2027 上限則允許；切勿併用 S5 利尿劑' };
         }
         if (period === 'OOC') {
-          return { cls: 'OK', badge: '🟢 賽外允許(賽內設閾值)', short: '賽外允許', action: '賽外不禁用；但賽前 24–72 小時建議停藥以免賽內尿液逾閾值' };
+          return { cls: 'OK', bucket: 'ok', badge: '🟢 賽外允許(賽內設閾值)', short: '賽外允許', action: '賽外不禁用；但賽前 24–72 小時建議停藥以免賽內尿液逾閾值' };
         }
-        return { cls: 'COND', badge: '🟡 賽內逾閾值禁用', short: '賽內逾閾值', action: '賽內尿液超過閾值即判陽性，強烈建議改用允許替代成分' };
+        return { cls: 'COND', bucket: 'cond', badge: '🟡 賽內逾閾值禁用', short: '賽內逾閾值', action: '賽內尿液超過閾值即判陽性，強烈建議改用允許替代成分' };
       }
       if (sc === 'PROHIBITED_P1') {
         if (sport === 'P1_ALL') {
-          return { cls: 'P1', badge: '🟣 射箭/射擊全年禁用', short: 'P1 全年禁用', action: '所選運動項目（射箭/射擊）賽內外皆禁（含眼藥水），須申請 TUE' };
+          return { cls: 'P1', bucket: 'banned', badge: '🟣 射箭/射擊全年禁用', short: 'P1 全年禁用', action: '所選運動項目（射箭/射擊）賽內外皆禁（含眼藥水），須申請 TUE' };
         }
         if (sport === 'P1_IC') {
           return period === 'IC'
-            ? { cls: 'P1', badge: '🟣 P1 賽內禁用', short: 'P1 賽內禁用', action: '所選 P1 運動項目於賽內禁用乙型阻斷劑，須申請 TUE 或換藥' }
-            : { cls: 'OK', badge: '🟢 P1 賽外允許(賽內禁)', short: '賽外允許', action: '高爾夫/撞球等 P1 項目僅賽內禁用，賽前應留意停藥與半衰期' };
+            ? { cls: 'P1', bucket: 'banned', badge: '🟣 P1 賽內禁用', short: 'P1 賽內禁用', action: '所選 P1 運動項目於賽內禁用乙型阻斷劑，須申請 TUE 或換藥' }
+            : { cls: 'OK', bucket: 'ok', badge: '🟢 P1 賽外允許(賽內禁)', short: '賽外允許', action: '高爾夫/撞球等 P1 項目僅賽內禁用，賽前應留意停藥與半衰期' };
         }
-        return { cls: 'P1', badge: '🟣 僅 P1 特定項目禁用', short: '一般項目允許', action: '一般運動項目（非 P1）允許使用；若為射箭/射擊/高爾夫/撞球等則屬禁用' };
+        return { cls: 'P1', bucket: 'ok', badge: '🟣 僅 P1 特定項目禁用', short: '一般項目允許', action: '一般運動項目（非 P1）允許使用；若為射箭/射擊/高爾夫/撞球等則屬禁用' };
       }
       if (sc === 'MONITORED') {
-        return { cls: 'MON', badge: '🔵 2027 監控(目前允許)', short: '監控(允許)', action: '列入 WADA 2027 監控計畫，目前非禁用物質、無須 TUE' };
+        return { cls: 'MON', bucket: 'mon', badge: '🔵 2027 監控(目前允許)', short: '監控(允許)', action: '列入 WADA 2027 監控計畫，目前非禁用物質、無須 TUE' };
       }
       if (sc === 'PERMITTED_EX') {
-        return { cls: 'OK', badge: '🟢 允許(屬 WADA 途徑例外)', short: '允許(例外)', action: '成分在特定途徑下獲 WADA 2027 明文排除允許（依核准劑量使用）' };
+        return { cls: 'OK', bucket: 'ok', badge: '🟢 允許(屬 WADA 途徑例外)', short: '允許(例外)', action: '成分在特定途徑下獲 WADA 2027 明文排除允許（依核准劑量使用）' };
       }
-      return { cls: 'OK', badge: '🟢 允許使用', short: '允許', action: '未檢出 WADA 2027 禁用或監控清單成分（仍請留意複方與營養品標示）' };
+      return { cls: 'OK', bucket: 'ok', badge: '🟢 允許使用', short: '允許', action: '未檢出 WADA 2027 禁用或監控清單成分（仍請留意複方與營養品標示）' };
     }
 
     /* =========================================================================
@@ -2173,8 +2196,10 @@
         updateCalcAll();
         setSyncVisual('ok', '資料庫就緒');
 
-        // Attempt silent background sync with Google Sheet (if sheet is public or GAS configured)
-        syncFromGoogleSheet(true);
+        // Auto-sync silently only if user previously enabled public Sheet sync or configured Apps Script URL
+        if (localStorage.getItem('ad_cloud_enabled') === '1' || (state.gasUrl && state.gasUrl.trim())) {
+          syncFromGoogleSheet(true);
+        }
       } catch (err) {
         console.error(err);
         setSyncVisual('warn', '離線模式');
@@ -2298,6 +2323,7 @@
         }
 
         state.lastSyncedAt = new Date().toLocaleTimeString('zh-Hant', { hour12: false });
+        try { localStorage.setItem('ad_cloud_enabled', '1'); } catch (_) {}
         state.syncSource = `Google Sheet 雲端已同步（${mergedCount.toLocaleString()} 筆重點品項＋完整 TFDA 庫）`;
         setSyncVisual('ok', '雲端已同步');
         updateHeaderStats();
@@ -2829,9 +2855,9 @@
 
       for (const d of state.bag) {
         const v = getContextualVerdict(d);
-        if (v.cls === 'ALL' || v.cls === 'IC' || v.cls === 'P1') bannedCnt++;
-        else if (v.cls === 'COND') condCnt++;
-        else if (v.cls === 'MON') monCnt++;
+        if (v.bucket === 'banned') bannedCnt++;
+        else if (v.bucket === 'cond') condCnt++;
+        else if (v.bucket === 'mon') monCnt++;
         else okCnt++;
 
         if ((d.wada || '').includes('S5') && d.status === 'PROHIBITED_ALL') hasS5Diuretic = true;
@@ -2871,7 +2897,7 @@
           <div style="font-weight:800;font-size:13.5px;">${overallMsg}</div>
           <div style="font-size:11.5px;color:var(--text-secondary);">禁用 ${bannedCnt}｜條件 ${condCnt}｜監控 ${monCnt}｜允許 ${okCnt}（條件：${state.period === 'IC' ? '賽內' : '賽外'}／${esc($('#sportSelect').selectedOptions[0].textContent)}）</div>
         </div>
-        ${crossAlerts.map(a => `<div class="alert-box a-ALL" style="margin-bottom:7px;font-size:12px;">${a}</div>`).join('')}
+        ${crossAlerts.map(a => `<div class="alert-box a-ALL" style="margin-bottom:7px;font-size:12px;"><div>${a}</div></div>`).join('')}
         ${!crossAlerts.length ? `<div class="sec-card" style="margin-bottom:0;font-size:12px;color:var(--text-secondary);">✓ 未偵測到 S5 利尿劑×閾值藥強制陽性組合，亦無多項麻黃鹼疊加風險。可點選右上方按鈕一鍵複製諮詢報告。</div>` : ''}
       `;
     }
