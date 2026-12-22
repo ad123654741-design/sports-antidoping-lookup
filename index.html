@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
   <title>台灣運動禁藥查詢系統 | TFDA × WADA 2027</title>
-  <meta name="description" content="整合台灣衛福部食藥署(TFDA)最新全品項藥品資料庫與 WADA 2027 禁用清單及監控計畫，提供即時藥品/成分查詢、處方袋批次檢核、S9 類固醇洗脫期計算與 S3 吸入劑劑量檢核。" />
+  <meta name="description" content="整合台灣衛福部食藥署(TFDA)最新全品項藥品資料庫與 WADA 2027 禁用清單及監控計畫，提供即時藥品／成分查詢、多重用藥比對、S9 類固醇 Washout period 試算與 S3 吸入劑劑量檢核。" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -385,8 +385,10 @@
     .ctx-select {
       width: 100%;
       min-width: 0;
-      height: 30px;
-      padding: 0 8px;
+      height: auto;
+      min-height: 32px;
+      padding: 5px 10px;
+      line-height: 1.35;
       border-radius: 8px;
       border: 1px solid var(--border);
       background-color: var(--bg-surface);
@@ -394,9 +396,7 @@
       font-size: 12.5px;
       font-weight: 600;
       outline: none;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      vertical-align: middle;
     }
 
     .ctx-select:focus {
@@ -1030,8 +1030,10 @@
     .ctrl {
       width: 100%;
       min-width: 0;
-      height: 36px;
-      padding: 0 10px;
+      height: auto;
+      min-height: 36px;
+      padding: 6px 10px;
+      line-height: 1.35;
       border-radius: 8px;
       border: 1px solid var(--border);
       background-color: var(--bg-surface);
@@ -1039,13 +1041,13 @@
       font-size: 13.5px;
       font-weight: 500;
       outline: none;
+      vertical-align: middle;
     }
 
     select.ctrl {
-      padding: 0 8px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      padding: 6px 10px;
+      line-height: 1.35;
+      cursor: pointer;
     }
 
     .ctrl:focus {
@@ -1346,8 +1348,8 @@
         gap: 6px;
       }
       .ctx-meta { display: none; }
-      .seg-btn { padding: 3px 8px; font-size: 11.5px; }
-      .ctx-select { height: 28px; font-size: 12px; }
+      .seg-btn { padding: 4px 8px; font-size: 11.5px; }
+      .ctx-select { min-height: 30px; padding: 4px 8px; font-size: 12px; }
       .ctx-select-wrap { max-width: none; }
 
       .tab-view {
@@ -1417,8 +1419,8 @@
 
       .form-grid { gap: 7px; }
       .field.mob-full { grid-column: 1 / -1; }
-      .ctrl { height: 33px; font-size: 13px; padding: 0 8px; }
-      select.ctrl { padding: 0 6px; }
+      .ctrl { min-height: 34px; font-size: 13px; padding: 5px 9px; line-height: 1.35; }
+      select.ctrl { padding: 5px 8px; }
       .chip-row.single-line {
         flex-wrap: nowrap;
         overflow-x: auto;
@@ -1498,8 +1500,8 @@
       <!-- Desktop Navigation -->
       <nav class="desk-nav" aria-label="主功能導覽">
         <button class="desk-nav-btn active" data-tab="search">🔍 藥品查詢</button>
-        <button class="desk-nav-btn" data-tab="bag">📋 處方袋檢核 <span class="nav-badge" id="deskBagCount" style="display:none">0</span></button>
-        <button class="desk-nav-btn" data-tab="calc">🧮 洗脫與劑量工具</button>
+        <button class="desk-nav-btn" data-tab="bag">📋 多重用藥比對 <span class="nav-badge" id="deskBagCount" style="display:none">0</span></button>
+        <button class="desk-nav-btn" data-tab="calc">🧮 臨床試算工具</button>
         <button class="desk-nav-btn" data-tab="guide">📖 2027 清單與替代</button>
       </nav>
 
@@ -1552,25 +1554,24 @@
               </div>
               <div class="chip-row single-line" id="statusFilterRow">
                 <button class="filter-chip active" data-filter="ALL">全部品項</button>
-                <button class="filter-chip" data-filter="PROHIBITED_ALL">🔴 全年禁用</button>
-                <button class="filter-chip" data-filter="PROHIBITED_IC">🟠 賽內禁用</button>
-                <button class="filter-chip" data-filter="CONDITIONAL">🟡 閾值/限途徑</button>
+                <button class="filter-chip" data-filter="PROHIBITED_ALL">🔴 賽內外禁用</button>
+                <button class="filter-chip" data-filter="PROHIBITED_IC">🟠 僅賽內禁用</button>
+                <button class="filter-chip" data-filter="CONDITIONAL">🟡 限劑量/途徑</button>
                 <button class="filter-chip" data-filter="PROHIBITED_P1">🟣 P1項目</button>
                 <button class="filter-chip" data-filter="MONITORED">🔵 2027監控</button>
                 <button class="filter-chip" data-filter="UPDATE_2027">🆕 2027新增</button>
                 <button class="filter-chip" data-filter="PERMITTED">🟢 允許使用</button>
               </div>
               <div class="chip-row single-line" id="quickSearchRow">
-                <span style="font-size:11px;color:var(--text-muted);font-weight:700;flex:0 0 auto;">快查:</span>
-                <button class="quick-chip" data-q="普拿疼伏冒">普拿疼伏冒</button>
-                <button class="quick-chip" data-q="康速龍">康速龍</button>
-                <button class="quick-chip" data-q="備勞喘">備勞喘</button>
-                <button class="quick-chip" data-q="心律">心律錠</button>
-                <button class="quick-chip" data-q="Finerenone">可申達(2027)</button>
-                <button class="quick-chip" data-q="Semaglutide">胰妥讚</button>
+                <span style="font-size:11px;color:var(--text-muted);font-weight:700;flex:0 0 auto;">常用成分:</span>
+                <button class="quick-chip" data-q="Pseudoephedrine">Pseudoephedrine</button>
+                <button class="quick-chip" data-q="Prednisolone">Prednisolone</button>
+                <button class="quick-chip" data-q="Fenoterol">Fenoterol</button>
+                <button class="quick-chip" data-q="Propranolol">Propranolol</button>
+                <button class="quick-chip" data-q="Finerenone">Finerenone</button>
+                <button class="quick-chip" data-q="Semaglutide">Semaglutide</button>
                 <button class="quick-chip" data-q="Tramadol">Tramadol</button>
                 <button class="quick-chip" data-q="BPC-157">BPC-157</button>
-                <button class="quick-chip" data-q="陰道">陰道類固醇</button>
               </div>
             </div>
 
@@ -1600,24 +1601,24 @@
               <div class="empty-state">
                 <div style="font-size:32px;">🛡️</div>
                 <div style="font-weight:800;color:var(--text-primary);font-size:15px;">即時查詢全台 TFDA 現役藥品 × WADA 2027 清單</div>
-                <div style="font-size:12.5px;max-width:380px;">請由左側搜尋任一藥品名稱、英文學名或許可證字號，即可查看逐項成分比對、給藥途徑判定、洗脫期／劑量閾值與安全替代建議。</div>
+                <div style="font-size:12.5px;max-width:380px;">請由左側輸入任一中文／英文藥名、成分學名或許可證字號，即可查看逐項成分比對、給藥途徑判定、Washout period、劑量上限與安全替代建議。</div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- TAB 2: 處方袋批次檢核 (Multi-Drug Prescription Checker) -->
-      <section class="tab-view" id="tab-bag" aria-label="處方袋檢核">
+      <!-- TAB 2: 多重用藥比對 (Multi-Drug Prescription Checker) -->
+      <section class="tab-view" id="tab-bag" aria-label="多重用藥比對">
         <div class="split-grid" id="bagSplitGrid">
           <div class="panel" id="bagLeftPane">
             <div class="panel-head" style="flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap;">
               <div style="display:flex;align-items:center;gap:6px;min-width:0;">
-                <span style="font-size:13.5px;font-weight:800;">📋 選手處方袋清單</span>
+                <span style="font-size:13.5px;font-weight:800;">📋 目前用藥比對清單</span>
                 <span class="wada-tag" id="bagTotalTag">0 項</span>
               </div>
               <div style="display:flex;gap:5px;">
-                <button class="btn btn-sm btn-primary" id="btnOpenBatchPaste">＋ 批次貼上</button>
+                <button class="btn btn-sm btn-primary" id="btnOpenBatchPaste">＋ 批次輸入</button>
                 <button class="btn btn-sm btn-danger" id="btnClearBag">清空</button>
               </div>
             </div>
@@ -1635,10 +1636,10 @@
 
           <div class="panel" id="bagRightPane">
             <div class="panel-head" style="flex-direction:row;align-items:center;justify-content:space-between;">
-              <span style="font-size:13.5px;font-weight:800;">⚡ 整袋交叉風險總評</span>
+              <span style="font-size:13.5px;font-weight:800;">⚡ 合併用藥風險分析</span>
               <div style="display:flex;gap:5px;">
-                <button class="btn btn-sm btn-primary" id="btnCopyBagLine">📋 複製衛教版</button>
-                <button class="btn btn-sm" id="btnCopyBagPro">🩺 專業版</button>
+                <button class="btn btn-sm btn-primary" id="btnCopyBagLine">📋 運動員摘要</button>
+                <button class="btn btn-sm" id="btnCopyBagPro">🩺 藥師紀錄</button>
               </div>
             </div>
             <div class="panel-body" id="bagAnalysisBody"></div>
@@ -1646,27 +1647,27 @@
         </div>
       </section>
 
-      <!-- TAB 3: 臨床計算與檢核工具 (S9 Washout / S3 Inhaler / TUE & IV M2.2) -->
-      <section class="tab-view" id="tab-calc" aria-label="洗脫與劑量工具">
+      <!-- TAB 3: 臨床試算工具 (S9 Washout / S3 Inhaler / TUE & IV M2.2) -->
+      <section class="tab-view" id="tab-calc" aria-label="臨床試算工具">
         <div class="subtab-bar" id="calcSubtabs">
-          <button class="subtab-btn active" data-calc="s9">⏱️ S9 洗脫期</button>
+          <button class="subtab-btn active" data-calc="s9">⏱️ S9 Washout</button>
           <button class="subtab-btn" data-calc="s3">💨 S3 吸入劑</button>
           <button class="subtab-btn" data-calc="tue">💉 輸液與 TUE</button>
         </div>
 
         <div class="panel" style="flex:1 1 auto;min-height:0;">
           <div class="panel-body" id="calcBody" style="display:flex;flex-direction:column;gap:10px;">
-            <!-- S9 Washout Calculator -->
+            <!-- S9 Washout Period Calculator -->
             <div id="calc-s9" class="calc-pane">
               <div class="form-grid" style="margin-bottom:10px;">
                 <div class="field mob-full">
                   <label for="s9Drug">類固醇成分</label>
                   <select id="s9Drug" class="ctrl">
-                    <option value="prednisolone">Prednisolone / Prednisone（普立朗/康速龍）</option>
-                    <option value="methylprednisolone">Methylprednisolone（美德龍）</option>
-                    <option value="dexamethasone">Dexamethasone（地塞米松）</option>
-                    <option value="betamethasone">Betamethasone（貝他米松）</option>
-                    <option value="triamcinolone">Triamcinolone acetonide（康寧樂/長效針）</option>
+                    <option value="prednisolone">Prednisolone / Prednisone</option>
+                    <option value="methylprednisolone">Methylprednisolone</option>
+                    <option value="dexamethasone">Dexamethasone</option>
+                    <option value="betamethasone">Betamethasone</option>
+                    <option value="triamcinolone">Triamcinolone acetonide</option>
                     <option value="hydrocortisone">Hydrocortisone / 其他一般類固醇</option>
                   </select>
                 </div>
@@ -1687,18 +1688,18 @@
                   <input type="date" id="s9LastDate" class="ctrl" />
                 </div>
                 <div class="field">
-                  <label for="s9CompDate">比賽日期（賽內前晚 23:59 起算）</label>
+                  <label for="s9CompDate">比賽日期（賽前一日 23:59 起算）</label>
                   <input type="date" id="s9CompDate" class="ctrl" />
                 </div>
               </div>
               <div id="s9ResultBox"></div>
               <div class="sec-card" style="margin-top:8px;margin-bottom:0;">
-                <div class="sec-title"><span>📌 WADA 2027 類固醇最短洗脫期速查</span><span class="tag-2027">2027 陰道允許</span></div>
+                <div class="sec-title"><span>📌 WADA 2027 S9 最短 Washout period 速查</span><span class="tag-2027">2027 陰道允許</span></div>
                 <div class="meta-kv-grid" style="font-size:11.5px;">
                   <div class="meta-kv"><span class="meta-k">口服／直腸（一般 vs Triamcinolone）</span><span class="meta-v">3 天 ／ 10 天</span></div>
                   <div class="meta-kv"><span class="meta-k">局部關節注射（一般 vs Pred/Triam）</span><span class="meta-v">3 天 ／ 10 天</span></div>
                   <div class="meta-kv"><span class="meta-k">肌肉注射 IM（一般 / Pred / Triam）</span><span class="meta-v">5 天 ／ 10 天 ／ 60 天</span></div>
-                  <div class="meta-kv"><span class="meta-k">外用／吸入／鼻眼耳／陰道(2027新)</span><span class="meta-v" style="color:var(--st-ok);">0 天（免洗脫・免 TUE）</span></div>
+                  <div class="meta-kv"><span class="meta-k">外用／吸入／鼻眼耳／陰道（2027 新）</span><span class="meta-v" style="color:var(--st-ok);">0 天（無需 Washout・免 TUE）</span></div>
                 </div>
               </div>
             </div>
@@ -1709,10 +1710,10 @@
                 <div class="field full">
                   <label for="s3Drug">S3 允許吸入劑成分（WADA 2027 規範）</label>
                   <select id="s3Drug" class="ctrl">
-                    <option value="salbutamol">Salbutamol（沙丁胺醇，如 Ventolin 100mcg/puff）</option>
-                    <option value="formoterol">Formoterol（福莫特羅，如 Symbicort 4.5mcg / Foster 6mcg）</option>
-                    <option value="salmeterol">Salmeterol（沙美特羅，如 Seretide 25/50mcg — 2027 含 8h 上限）</option>
-                    <option value="vilanterol">Vilanterol（維蘭特羅，如 Relvar Ellipta 25mcg）</option>
+                    <option value="salbutamol">Salbutamol（≤1600 mcg/24h；≤600 mcg/8h）</option>
+                    <option value="formoterol">Formoterol（≤54 mcg/24h；≤36 mcg/12h）</option>
+                    <option value="salmeterol">Salmeterol（≤200 mcg/24h；≤100 mcg/8h，2027 規範）</option>
+                    <option value="vilanterol">Vilanterol（≤25 mcg/24h）</option>
                   </select>
                 </div>
                 <div class="field">
@@ -1781,13 +1782,13 @@
           <button class="subtab-btn active" data-guide="u2027">🆕 2027 變動</button>
           <button class="subtab-btn" data-guide="rules">📚 禁用清單</button>
           <button class="subtab-btn" data-guide="alts">💊 安全替代</button>
-          <button class="subtab-btn" data-guide="p1">🎯 P1 與洗脫</button>
+          <button class="subtab-btn" data-guide="p1">🎯 P1 與 Washout</button>
         </div>
 
         <div class="panel" style="flex:1 1 auto;min-height:0;">
           <div class="panel-head" id="guideFilterHead" style="display:none;flex-direction:row;align-items:center;gap:8px;">
-            <input type="text" id="guideSearch" class="ctrl" style="height:32px;flex:1 1 auto;" placeholder="篩選類別、成分、症狀或運動項目..." />
-            <select id="guideCatFilter" class="ctrl" style="height:32px;width:138px;flex:0 0 auto;display:none;">
+            <input type="text" id="guideSearch" class="ctrl" style="min-height:32px;padding:4px 9px;flex:1 1 auto;" placeholder="篩選類別、成分、症狀或運動項目..." />
+            <select id="guideCatFilter" class="ctrl" style="min-height:32px;padding:4px 8px;width:142px;flex:0 0 auto;display:none;">
               <option value="ALL">全部類別</option>
               <option value="S0">S0 未核准</option>
               <option value="S1">S1 同化性</option>
@@ -1830,12 +1831,12 @@
       </button>
       <button class="mob-nav-btn" data-tab="bag">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="m9 14 2 2 4-4"/></svg>
-        <span>處方袋</span>
+        <span>用藥比對</span>
         <span class="mob-badge" id="mobBagCount" style="display:none">0</span>
       </button>
       <button class="mob-nav-btn" data-tab="calc">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="8.01" y2="11"/><line x1="12" y1="11" x2="12.01" y2="11"/><line x1="16" y1="11" x2="16.01" y2="11"/><line x1="8" y1="15" x2="8.01" y2="15"/><line x1="12" y1="15" x2="12.01" y2="15"/><line x1="16" y1="15" x2="16.01" y2="15"/></svg>
-        <span>計算工具</span>
+        <span>試算工具</span>
       </button>
       <button class="mob-nav-btn" data-tab="guide">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
@@ -1866,15 +1867,15 @@
   <div class="modal-backdrop" id="batchModal">
     <div class="modal-box">
       <div class="modal-head">
-        <h3 class="modal-title">📋 批次貼上處方藥名或成分</h3>
+        <h3 class="modal-title">📋 批次輸入要比對的藥名或成分</h3>
         <button class="btn btn-sm" id="btnCloseBatchModal">✕</button>
       </div>
       <div class="modal-body">
-        <div style="font-size:12px;color:var(--text-secondary);">每行輸入一個中文品名、英文品名、學名或許可證字號（亦支援逗號、分號分隔），系統會自動比對 TFDA 現役品項並加入處方袋：</div>
-        <textarea id="batchTextarea" class="ctrl" rows="6" placeholder="範例：&#10;普拿疼伏冒加強錠&#10;康速龍錠&#10;心律錠&#10;Traceton&#10;猛健樂"></textarea>
+        <div style="font-size:12px;color:var(--text-secondary);">每行輸入一個中文品名、英文品名、成分學名或許可證字號（亦支援逗號、分號分隔），系統會自動比對 TFDA 現役品項並加入比對清單：</div>
+        <textarea id="batchTextarea" class="ctrl" rows="6" placeholder="範例（成分或藥名）：&#10;Pseudoephedrine&#10;Prednisolone&#10;Propranolol&#10;Tramadol&#10;Semaglutide"></textarea>
       </div>
       <div class="modal-foot">
-        <button class="btn" id="btnBatchSample">填入示範處方</button>
+        <button class="btn" id="btnBatchSample">帶入測試成分</button>
         <button class="btn btn-primary" id="btnRunBatch">立即解析加入</button>
       </div>
     </div>
@@ -1952,9 +1953,9 @@
     };
 
     const STATUS_META = {
-      PROHIBITED_ALL: { label: '全年禁用', badge: '🔴 全年禁用', cls: 'ALL', rank: 6 },
-      PROHIBITED_IC:  { label: '賽內禁用', badge: '🟠 賽內禁用', cls: 'IC',  rank: 5 },
-      CONDITIONAL:    { label: '閾值/限途徑', badge: '🟡 閾值/限途徑', cls: 'COND', rank: 4 },
+      PROHIBITED_ALL: { label: '賽內外禁用', badge: '🔴 賽內外禁用', cls: 'ALL', rank: 6 },
+      PROHIBITED_IC:  { label: '僅賽內禁用', badge: '🟠 僅賽內禁用', cls: 'IC',  rank: 5 },
+      CONDITIONAL:    { label: '限劑量/途徑', badge: '🟡 限劑量/途徑', cls: 'COND', rank: 4 },
       PROHIBITED_P1:  { label: 'P1 特定項目', badge: '🟣 P1 項目禁', cls: 'P1', rank: 3 },
       MONITORED:      { label: '2027 監控', badge: '🔵 2027監控(允許)', cls: 'MON', rank: 2 },
       PERMITTED_EX:   { label: '允許(途徑例外)', badge: '🟢 允許(途徑例外)', cls: 'OK', rank: 1 },
@@ -2062,19 +2063,19 @@
       const sport = state.sport;
 
       if (sc === 'PROHIBITED_ALL') {
-        return { cls: 'ALL', bucket: 'banned', badge: '🔴 任何時候禁用', short: '禁用', action: '不可使用（須事前申請 TUE 或改用安全替代藥）' };
+        return { cls: 'ALL', bucket: 'banned', badge: '🔴 賽內外皆禁用', short: '賽內外禁用', action: '賽內外皆不可使用，須事前申請 TUE 或改用允許替代藥物' };
       }
       if (sc === 'PROHIBITED_IC') {
         if (period === 'IC') {
-          return { cls: 'IC', bucket: 'banned', badge: '🟠 賽內禁用', short: '賽內禁用', action: '比賽期間禁用！須申請 TUE 或依洗脫期提前停藥' };
+          return { cls: 'IC', bucket: 'banned', badge: '🟠 僅賽內禁用', short: '賽內禁用', action: '比賽期間禁用，須申請 TUE 或依 Washout period 提前停藥' };
         }
         const isS9 = (drug.wada || '').includes('S9');
         return {
           cls: isS9 ? 'COND' : 'OK',
           bucket: isS9 ? 'cond' : 'ok',
-          badge: isS9 ? '🟡 賽外允許(須算洗脫期)' : '🟢 賽外允許(賽內禁用)',
+          badge: isS9 ? '🟡 賽外允許(留意 Washout)' : '🟢 賽外允許(賽內禁用)',
           short: '賽外允許',
-          action: isS9 ? '賽外允許，但賽前須依 S9 給藥途徑保留 3–60 天洗脫期！' : '目前為賽外期間允許，但進入賽內（賽前一日 23:59）即屬禁用'
+          action: isS9 ? '賽外可使用，但賽前須依給藥途徑保留 3–60 天 Washout period' : '目前為賽外期間允許，但進入賽內（賽前一日 23:59）即屬禁用'
         };
       }
       if (sc === 'CONDITIONAL') {
@@ -2532,7 +2533,7 @@
           <div class="verdict-box">
             <div class="verdict-lbl">🏋️ 賽外期間 (Out-of-Competition)</div>
             <div class="verdict-val" style="color:var(--st-${drug.status === 'PROHIBITED_ALL' ? 'all' : drug.status === 'PROHIBITED_P1' ? 'p1' : drug.status === 'MONITORED' ? 'mon' : 'ok'});">
-              ${esc(drug.status === 'PROHIBITED_ALL' ? '禁止使用' : drug.status === 'PROHIBITED_P1' ? '射箭／射擊禁用' : drug.status === 'CONDITIONAL' && (drug.wada || '').includes('S3') ? '限吸入劑量上限' : drug.status === 'PROHIBITED_IC' && (drug.wada || '').includes('S9') ? '允許（賽前須算洗脫期）' : drug.status === 'MONITORED' ? '2027 監控（目前允許）' : '允許使用')}
+              ${esc(drug.status === 'PROHIBITED_ALL' ? '禁止使用' : drug.status === 'PROHIBITED_P1' ? '射箭／射擊禁用' : drug.status === 'CONDITIONAL' && (drug.wada || '').includes('S3') ? '限吸入劑量上限' : drug.status === 'PROHIBITED_IC' && (drug.wada || '').includes('S9') ? '允許（賽前須留意 Washout period）' : drug.status === 'MONITORED' ? '2027 監控（目前允許）' : '允許使用')}
             </div>
           </div>
         </div>
@@ -2567,7 +2568,7 @@
             <div style="font-size:12px;color:var(--text-secondary);line-height:1.5;">
               <div><strong>途徑規定：</strong>${esc(r.route_rule)}</div>
               ${r.threshold_limit && r.threshold_limit !== '不適用' && r.threshold_limit !== '無閾值' ? `<div><strong>閾值／上限：</strong>${esc(r.threshold_limit)}</div>` : ''}
-              ${r.washout_rule && r.washout_rule !== '不適用' ? `<div><strong>洗脫期參考：</strong>${esc(r.washout_rule)}</div>` : ''}
+              ${r.washout_rule && r.washout_rule !== '不適用' ? `<div><strong>Washout period 參考：</strong>${esc(r.washout_rule)}</div>` : ''}
               <div><strong>TUE 提醒：</strong>${esc(r.tue_note)}</div>
               <div style="margin-top:4px;color:var(--text-primary);">${esc(r.clinical_note)}</div>
             </div>
@@ -2588,7 +2589,7 @@
         <div class="sec-card" style="margin-bottom:0;">
           <div class="sec-title"><span>🛡️ 藥師臨床行動建議</span></div>
           <div style="display:flex;flex-wrap:wrap;gap:6px;">
-            ${(drug.wada || '').includes('S9') ? `<button class="btn btn-sm btn-primary" data-jump="calc:s9">⏱️ 計算 S9 類固醇洗脫期</button>` : ''}
+            ${(drug.wada || '').includes('S9') ? `<button class="btn btn-sm btn-primary" data-jump="calc:s9">⏱️ 試算 S9 Washout period</button>` : ''}
             ${(drug.wada || '').includes('S3') ? `<button class="btn btn-sm btn-primary" data-jump="calc:s3">💨 檢核 S3 吸入劑劑量</button>` : ''}
             <button class="btn btn-sm" data-jump="guide:alts">💊 查看安全替代用藥</button>
             <a class="btn btn-sm" style="text-decoration:none;" target="_blank" rel="noopener noreferrer" href="https://mcp.fda.gov.tw/insert/pdfcasefile/${encodeURIComponent(drug.lic)}">📄 TFDA 仿單查詢</a>
@@ -2611,7 +2612,7 @@
       if (!openDrawer) {
         $('#deskDetailBody').innerHTML = summaryHtml + ingHtml + infoHtml;
         $('#deskDetailActions').innerHTML = `
-          <button class="btn btn-sm ${inBag ? 'btn-danger' : 'btn-primary'}" id="btnToggleBagDesk">${inBag ? '✓ 已在處方袋' : '＋ 加入處方袋'}</button>
+          <button class="btn btn-sm ${inBag ? 'btn-danger' : 'btn-primary'}" id="btnToggleBagDesk">${inBag ? '✓ 已在比對清單' : '＋ 加入比對清單'}</button>
           <button class="btn btn-sm" id="btnCopyOneDesk">📋 複製判定</button>
         `;
         $('#btnToggleBagDesk').onclick = () => { toggleBagDrug(drug); selectDrug(drug, false); };
@@ -2637,8 +2638,8 @@
         const renderMobFoot = () => {
           const curInBag = state.bag.some(x => x.lic === drug.lic);
           $('#mobDetailFoot').innerHTML = `
-            <button class="btn ${curInBag ? 'btn-danger' : 'btn-primary'}" id="btnToggleBagMob">${curInBag ? '✓ 移出處方袋' : '＋ 加入處方袋'}</button>
-            <button class="btn" id="btnCopyOneMob">📋 複製判定報告</button>
+            <button class="btn ${curInBag ? 'btn-danger' : 'btn-primary'}" id="btnToggleBagMob">${curInBag ? '✓ 移出比對清單' : '＋ 加入比對清單'}</button>
+            <button class="btn" id="btnCopyOneMob">📋 複製判定摘要</button>
           `;
           $('#btnToggleBagMob').onclick = () => { toggleBagDrug(drug); renderMobFoot(); };
           $('#btnCopyOneMob').onclick = () => copySingleDrugReport(drug);
@@ -2675,7 +2676,7 @@
           <div style="font-size:12.5px;color:var(--text-secondary);line-height:1.55;">
             <div><strong>途徑規定：</strong>${esc(r.route_rule)}</div>
             <div><strong>閾值／上限：</strong>${esc(r.threshold_limit)}</div>
-            <div><strong>洗脫期：</strong>${esc(r.washout_rule)}</div>
+            <div><strong>Washout period：</strong>${esc(r.washout_rule)}</div>
             <div><strong>適用運動：</strong>${esc(r.p1_sports)}</div>
             <div><strong>TUE 說明：</strong>${esc(r.tue_note)}</div>
             <div style="margin-top:6px;color:var(--text-primary);"><strong>臨床提醒：</strong>${esc(r.clinical_note)}</div>
@@ -2780,10 +2781,10 @@
       const idx = state.bag.findIndex(x => x.lic === drug.lic);
       if (idx >= 0) {
         state.bag.splice(idx, 1);
-        showToast(`已移出處方袋：${drug.zh}`);
+        showToast(`已移出比對清單：${drug.zh}`);
       } else {
         state.bag.push(drug);
-        showToast(`已加入處方袋：${drug.zh}`);
+        showToast(`已加入比對清單：${drug.zh}`);
       }
       saveBagToStorage();
       updateBagBadges();
@@ -2803,8 +2804,8 @@
       $('#btnBagNext').disabled = state.bagPage >= totalPages;
 
       if (!total) {
-        listEl.innerHTML = `<div class="empty-state"><div style="font-size:26px;">📋</div><div style="font-weight:700;color:var(--text-primary);">處方袋目前為空</div><div style="font-size:12px;">可由「藥品查詢」點選「＋ 加入處方袋」，或按右上方「＋ 批次貼上」一次匯入選手整袋藥單。</div></div>`;
-        anaEl.innerHTML = `<div class="empty-state"><div style="font-size:24px;">⚡</div><div style="font-size:12.5px;">加入 1 項以上藥品後，系統將自動總評整袋風險並偵測「S5 利尿劑 × 閾值藥強制陽性」與「偽麻黃鹼重複疊加」地雷！</div></div>`;
+        listEl.innerHTML = `<div class="empty-state"><div style="font-size:26px;">📋</div><div style="font-weight:700;color:var(--text-primary);">尚未加入要比對的藥品</div><div style="font-size:12px;">可於「藥品查詢」點選「＋ 加入比對清單」，或按右上方「＋ 批次輸入」一次匯入多筆處方用藥。</div></div>`;
+        anaEl.innerHTML = `<div class="empty-state"><div style="font-size:24px;">⚡</div><div style="font-size:12.5px;">加入 1 項以上藥品後，系統會自動整合分析合併用藥風險，並偵測「S5 利尿劑併用閾值藥」與「偽麻黃鹼重複疊加」等交互風險。</div></div>`;
         return;
       }
 
@@ -2862,42 +2863,42 @@
 
       const overallCls = bannedCnt > 0 ? 'ALL' : condCnt > 0 ? 'COND' : monCnt > 0 ? 'MON' : 'OK';
       const overallMsg = bannedCnt > 0
-        ? `🚨 整袋含 ${bannedCnt} 項禁用藥品！切勿於目前情境直接使用`
+        ? `🚨 清單含 ${bannedCnt} 項禁用藥品！目前情境下不可直接使用`
         : condCnt > 0
-        ? `⚠️ 含 ${condCnt} 項條件／閾值管制藥品，請嚴守劑量或停藥期`
+        ? `⚠️ 清單含 ${condCnt} 項限劑量／途徑管制藥品，請留意劑量上限或停藥時間`
         : monCnt > 0
-        ? `ℹ️ 全數允許（含 ${monCnt} 項 2027 監控計畫成分）`
-        : `✅ 處方袋 ${total} 項藥品依目前設定全數允許使用`;
+        ? `ℹ️ 全數允許使用（含 ${monCnt} 項 WADA 2027 監控計畫成分）`
+        : `✅ 清單中 ${total} 項藥品依目前條件皆允許使用`;
 
       const crossAlerts = [];
       if (hasS5Diuretic && thresholdDrugs.length > 0) {
-        crossAlerts.push(`🚨 <strong>WADA 強制陽性陷阱（S5 併用閾值藥）</strong>：處方袋同時含 S5 利尿劑與閾值成分（${esc(thresholdDrugs.join('、'))}）。依 WADA 規範，併用利尿劑時即使未達閾值亦一律判陽性，兩者皆須取得核准 TUE！`);
+        crossAlerts.push(`🚨 <strong>WADA 強制陽性風險（S5 併用閾值藥）</strong>：清單同時含 S5 利尿劑與閾值成分（${esc(thresholdDrugs.join('、'))}）。依 WADA 規定，併用利尿劑時即使未逾閾值仍一律判陽性，兩者皆須取得核准 TUE。`);
       }
       if (pseudoDrugs.length >= 2) {
-        crossAlerts.push(`⚠️ <strong>S6 麻黃鹼類複方疊加警示</strong>：偵測到 ${pseudoDrugs.length} 項藥品同含偽麻黃鹼／麻黃鹼（${esc(pseudoDrugs.join('、'))}），併用將使尿液濃度迅速突破閾值！`);
+        crossAlerts.push(`⚠️ <strong>S6 麻黃鹼類重複疊加警示</strong>：偵測到 ${pseudoDrugs.length} 項藥品同含偽麻黃鹼／麻黃鹼（${esc(pseudoDrugs.join('、'))}），併用容易使尿液濃度超過上限。`);
       }
       if (s9Systemic.length > 0) {
-        crossAlerts.push(`⏱️ <strong>S9 全身性類固醇洗脫期提醒</strong>：處方含 ${esc(s9Systemic.join('、'))}，請至「計算工具 → S9 洗脫期」核對距離比賽之最短安全天數。`);
+        crossAlerts.push(`⏱️ <strong>S9 全身性類固醇 Washout period 提醒</strong>：清單含 ${esc(s9Systemic.join('、'))}，請至「試算工具 → S9 Washout」核對距離比賽之最短安全天數。`);
       }
 
       anaEl.innerHTML = `
         <div class="alert-box a-${overallCls}" style="margin-bottom:8px;">
           <div style="font-weight:800;font-size:13.5px;">${overallMsg}</div>
-          <div style="font-size:11.5px;color:var(--text-secondary);">禁用 ${bannedCnt}｜條件 ${condCnt}｜監控 ${monCnt}｜允許 ${okCnt}（條件：${state.period === 'IC' ? '賽內' : '賽外'}／${esc($('#sportSelect').selectedOptions[0].textContent)}）</div>
+          <div style="font-size:11.5px;color:var(--text-secondary);">禁用 ${bannedCnt}｜限劑量/途徑 ${condCnt}｜監控 ${monCnt}｜允許 ${okCnt}（條件：${state.period === 'IC' ? '賽內' : '賽外'}／${esc($('#sportSelect').selectedOptions[0].textContent)}）</div>
         </div>
         ${crossAlerts.map(a => `<div class="alert-box a-ALL" style="margin-bottom:7px;font-size:12px;"><div>${a}</div></div>`).join('')}
-        ${!crossAlerts.length ? `<div class="sec-card" style="margin-bottom:0;font-size:12px;color:var(--text-secondary);">✓ 未偵測到 S5 利尿劑×閾值藥強制陽性組合，亦無多項麻黃鹼疊加風險。可點選右上方按鈕一鍵複製諮詢報告。</div>` : ''}
+        ${!crossAlerts.length ? `<div class="sec-card" style="margin-bottom:0;font-size:12px;color:var(--text-secondary);">✓ 未偵測到 S5 利尿劑併用閾值藥或麻黃鹼重複疊加風險，可點選右上方按鈕複製比對結果。</div>` : ''}
       `;
     }
 
     function copyBagReport(mode) {
-      if (!state.bag.length) return showToast('處方袋為空，請先加入藥品');
+      if (!state.bag.length) return showToast('比對清單為空，請先加入藥品');
       const periodLbl = state.period === 'IC' ? '賽內 (In-Competition)' : '賽外 (Out-of-Competition)';
       const sportLbl = $('#sportSelect').selectedOptions[0].textContent;
       const lines = [
-        `【運動禁藥處方袋檢核報告｜WADA 2027】`,
-        `檢核條件：${periodLbl}｜${sportLbl}`,
-        `共檢核 ${state.bag.length} 項藥品：`
+        `【運動禁藥用藥比對報告｜WADA 2027】`,
+        `比對條件：${periodLbl}｜${sportLbl}`,
+        `共比對 ${state.bag.length} 項藥品：`
       ];
       state.bag.forEach((d, idx) => {
         const v = getContextualVerdict(d);
@@ -2910,8 +2911,8 @@
           lines.push(`   判定：${v.badge}${d.wada ? ' (' + d.wada + ')' : ''} — ${v.action}`);
         }
       });
-      lines.push(`※ 依據 WADA 2027 Prohibited List 及 TFDA 現役藥品許可證資料；實際用藥請依最新公告與專科醫師/運動禁藥諮詢藥師評估為準。`);
-      copyText(lines.join('\n'), mode === 'line' ? '已複製 LINE 衛教版報告' : '已複製藥師專業評估版報告');
+      lines.push(`※ 依據 WADA 2027 Prohibited List 及 TFDA 現役藥品許可證資料；實際用藥請依最新公告與專科醫師／運動禁藥諮詢藥師評估為準。`);
+      copyText(lines.join('\n'), mode === 'line' ? '已複製運動員摘要' : '已複製藥師評估紀錄');
     }
 
     function runBatchPaste() {
@@ -2960,8 +2961,8 @@
         const isVag = route === 'vaginal';
         box.innerHTML = `
           <div class="alert-box a-OK">
-            <div style="font-weight:800;font-size:14px;">🟢 允許途徑 — 洗脫期 0 天（免申請 TUE）</div>
-            <div style="font-size:12.5px;">${isVag ? '🆕 <strong>WADA 2027 新規亮點</strong>：陰道給藥糖皮質類固醇自 2027 年 1 月 1 日起正式列為允許途徑！' : '皮膚外用、吸入、鼻噴、眼用、耳用、肛門周圍及牙科根管給藥皆屬允許途徑。'} 依仿單核准治療劑量使用即可，賽內外均無須洗脫期。</div>
+            <div style="font-weight:800;font-size:14px;">🟢 允許途徑 — Washout period 0 天（免申請 TUE）</div>
+            <div style="font-size:12.5px;">${isVag ? '🆕 <strong>WADA 2027 新增規定</strong>：陰道給藥糖皮質類固醇自 2027 年 1 月 1 日起正式列為允許途徑。' : '皮膚外用、吸入、鼻噴、眼用、耳用、肛門周圍及牙科根管給藥皆屬允許途徑。'} 依仿單核准治療劑量使用即可，賽內外均無需 Washout period。</div>
           </div>`;
         return;
       }
@@ -2989,12 +2990,12 @@
         statusHtml = `
           <div class="alert-box ${isSafe ? 'a-OK' : 'a-ALL'}">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-              <span style="font-weight:800;font-size:14px;">${isSafe ? '🟢 符合最短洗脫期' : '🔴 洗脫期不足！有賽內陽性風險'}</span>
-              <span class="st-badge ${isSafe ? 'st-OK' : 'st-ALL'}">最短洗脫期：${minDays} 天</span>
+              <span style="font-weight:800;font-size:14px;">${isSafe ? '🟢 符合最短 Washout period' : '🔴 Washout period 不足！有賽內陽性風險'}</span>
+              <span class="st-badge ${isSafe ? 'st-OK' : 'st-ALL'}">Washout period：${minDays} 天</span>
             </div>
             <div style="font-size:12.5px;line-height:1.5;">
               距離比賽日共有 <strong>${diffDays} 天</strong>（WADA 建議至少 <strong>${minDays} 天</strong>；最快安全參賽日為 <strong>${safeCompDate}</strong>）。<br/>
-              ${isSafe ? '✅ 依一般劑型評估已過標準洗脫期；但若使用<strong>長效緩釋劑型</strong>吸收時間可能延長，仍建議保留處方病歷備查。' : '🚨 距離比賽不足洗脫天數！若具明確醫療需求，請立即備妥病歷評估申請 <strong>事前或回溯 TUE</strong>。'}
+              ${isSafe ? '✅ 依一般劑型評估已達標準 Washout period；若使用<strong>長效緩釋劑型</strong>吸收時間可能延長，仍建議保留處方病歷備查。' : '🚨 距離比賽不足 Washout 天數！若具明確醫療需求，請備妥病歷評估申請 <strong>事前或回溯 TUE</strong>。'}
             </div>
           </div>`;
       }
@@ -3325,13 +3326,13 @@
         saveBagToStorage();
         updateBagBadges();
         renderBag();
-        showToast('已清空處方袋');
+        showToast('已清空比對清單');
       };
       $('#btnCopyBagLine').onclick = () => copyBagReport('line');
       $('#btnCopyBagPro').onclick = () => copyBagReport('pro');
       $('#btnOpenBatchPaste').onclick = () => $('#batchModal').classList.add('open');
       $('#btnCloseBatchModal').onclick = () => $('#batchModal').classList.remove('open');
-      $('#btnBatchSample').onclick = () => { $('#batchTextarea').value = '普拿疼伏冒\n康速龍\n心律錠\nTraceton\n胰妥讚'; };
+      $('#btnBatchSample').onclick = () => { $('#batchTextarea').value = 'Pseudoephedrine\nPrednisolone\nPropranolol\nTramadol\nSemaglutide'; };
       $('#btnRunBatch').onclick = runBatchPaste;
 
       // Calculators
