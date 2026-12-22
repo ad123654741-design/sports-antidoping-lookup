@@ -1,0 +1,3404 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <title>台灣運動禁藥查詢系統 | TFDA × WADA 2027</title>
+  <meta name="description" content="整合台灣衛福部食藥署(TFDA)最新全品項藥品資料庫與 WADA 2027 禁用清單及監控計畫，提供即時藥品/成分查詢、處方袋批次檢核、S9 類固醇洗脫期計算與 S3 吸入劑劑量檢核。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================================
+       Design System — Sports Medicine × Clinical Pharmacy (Zero-Clip Reset)
+       ========================================================================= */
+    :root {
+      --bg-app: #f1f5f9;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-elevated: #ffffff;
+      --border: #cbd5e1;
+      --border-soft: #e2e8f0;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+
+      --brand: #0f2942;
+      --brand-accent: #0d9488;
+      --brand-accent-hover: #0f766e;
+      --brand-soft: #f0fdfa;
+      --brand-border: #99f6e4;
+
+      /* WADA Traffic-Light Semantic Palette */
+      --st-all: #dc2626;
+      --st-all-bg: #fef2f2;
+      --st-all-bd: #fecaca;
+
+      --st-ic: #ea580c;
+      --st-ic-bg: #fff7ed;
+      --st-ic-bd: #fed7aa;
+
+      --st-cond: #b45309;
+      --st-cond-bg: #fffbeb;
+      --st-cond-bd: #fde68a;
+
+      --st-p1: #7c3aed;
+      --st-p1-bg: #f5f3ff;
+      --st-p1-bd: #ddd6fe;
+
+      --st-mon: #0284c7;
+      --st-mon-bg: #f0f9ff;
+      --st-mon-bd: #bae6fd;
+
+      --st-ok: #059669;
+      --st-ok-bg: #ecfdf5;
+      --st-ok-bd: #a7f3d0;
+
+      --r-sm: 6px;
+      --r-md: 10px;
+      --r-lg: 14px;
+      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.07);
+      --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.14);
+
+      --header-h: 54px;
+      --mob-header-h: 46px;
+      --mob-nav-h: 56px;
+      --font-sans: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    html.dark {
+      --bg-app: #090e1a;
+      --bg-surface: #111827;
+      --bg-subtle: #182235;
+      --bg-elevated: #1e293b;
+      --border: #334155;
+      --border-soft: #1f2d42;
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+
+      --brand: #38bdf8;
+      --brand-accent: #14b8a6;
+      --brand-accent-hover: #2dd4bf;
+      --brand-soft: rgba(20, 184, 166, 0.14);
+      --brand-border: rgba(45, 212, 191, 0.35);
+
+      --st-all: #fca5a5;
+      --st-all-bg: rgba(220, 38, 38, 0.2);
+      --st-all-bd: rgba(248, 113, 113, 0.4);
+
+      --st-ic: #fdba74;
+      --st-ic-bg: rgba(234, 88, 12, 0.2);
+      --st-ic-bd: rgba(251, 146, 60, 0.4);
+
+      --st-cond: #fcd34d;
+      --st-cond-bg: rgba(180, 83, 9, 0.22);
+      --st-cond-bd: rgba(251, 191, 36, 0.38);
+
+      --st-p1: #c4b5fd;
+      --st-p1-bg: rgba(124, 58, 237, 0.22);
+      --st-p1-bd: rgba(167, 139, 250, 0.4);
+
+      --st-mon: #7dd3fc;
+      --st-mon-bg: rgba(2, 132, 199, 0.22);
+      --st-mon-bd: rgba(56, 189, 248, 0.4);
+
+      --st-ok: #6ee7b7;
+      --st-ok-bg: rgba(5, 150, 105, 0.2);
+      --st-ok-bd: rgba(52, 211, 153, 0.38);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      overflow-x: clip;
+      font-family: var(--font-sans);
+      background: var(--bg-app);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+      font-size: 14px;
+      line-height: 1.45;
+      touch-action: manipulation;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+    /* =========================================================================
+       App Shell — Zero Outer Scroll & Strict Border Integrity
+       ========================================================================= */
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: 100dvh;
+      max-width: 100vw;
+      overflow: hidden;
+      overflow-x: clip;
+    }
+
+    /* Header */
+    .app-header {
+      flex: 0 0 auto;
+      height: var(--header-h);
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      z-index: 30;
+      min-width: 0;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+      flex: 0 1 auto;
+    }
+
+    .brand-logo {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #0f2942 0%, #0d9488 100%);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 auto;
+      box-shadow: 0 2px 6px rgba(13, 148, 136, 0.28);
+    }
+
+    .brand-text {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .year-pill {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--brand-soft);
+      color: var(--brand-accent);
+      border: 1px solid var(--brand-border);
+      flex: 0 0 auto;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Desktop Top Navigation Pills */
+    .desk-nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      padding: 3px;
+      border-radius: 10px;
+      flex: 0 0 auto;
+    }
+
+    .desk-nav-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 7px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .desk-nav-btn:hover {
+      color: var(--text-primary);
+      background: var(--bg-surface);
+    }
+
+    .desk-nav-btn.active {
+      background: var(--bg-surface);
+      color: var(--brand-accent);
+      border-color: var(--brand-border);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .nav-badge {
+      background: var(--st-all);
+      color: #fff;
+      font-size: 10.5px;
+      font-weight: 700;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex: 0 0 auto;
+    }
+
+    .icon-btn {
+      height: 34px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--brand-accent);
+      color: var(--brand-accent);
+      background: var(--brand-soft);
+    }
+
+    .sync-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--st-ok);
+      flex: 0 0 auto;
+    }
+    .sync-dot.loading { background: var(--st-cond); animation: pulse 1s infinite; }
+    .sync-dot.warn { background: var(--st-mon); }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+    /* Context Strip (IC/OOC + Sport P1 Selector — Consistent Across Search & Bag) */
+    .context-bar {
+      flex: 0 0 auto;
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 6px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: nowrap;
+      min-width: 0;
+    }
+
+    .ctx-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .seg-control {
+      display: inline-flex;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px;
+      flex: 0 0 auto;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .seg-btn.active {
+      background: var(--brand-accent);
+      color: #fff;
+    }
+
+    .ctx-select-wrap {
+      position: relative;
+      flex: 1 1 auto;
+      max-width: 310px;
+      min-width: 0;
+    }
+
+    .ctx-select {
+      width: 100%;
+      min-width: 0;
+      height: 30px;
+      padding: 0 26px 0 9px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 12.5px;
+      font-weight: 600;
+      appearance: none;
+      -webkit-appearance: none;
+      outline: none;
+      text-overflow: ellipsis;
+    }
+
+    .ctx-select:focus {
+      border-color: var(--brand-accent);
+      box-shadow: 0 0 0 2px var(--brand-soft);
+    }
+
+    .ctx-select-arrow {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+      color: var(--text-muted);
+      font-size: 10px;
+    }
+
+    .ctx-meta {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* =========================================================================
+       Main Stage & Tab Views (Consistent Layout Grammar)
+       ========================================================================= */
+    .main-stage {
+      flex: 1 1 auto;
+      min-height: 0;
+      min-width: 0;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .tab-view {
+      display: none;
+      flex: 1 1 auto;
+      min-height: 0;
+      min-width: 0;
+      overflow: hidden;
+      padding: 12px 14px;
+    }
+
+    .tab-view.active {
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Dual-Pane Desktop Grid */
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(340px, 43%) minmax(0, 1fr);
+      gap: 12px;
+      flex: 1 1 auto;
+      min-height: 0;
+      min-width: 0;
+    }
+
+    .panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      min-width: 0;
+      overflow: hidden;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .panel-head {
+      flex: 0 0 auto;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border-soft);
+      background: var(--bg-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .panel-body {
+      flex: 1 1 auto;
+      min-height: 0;
+      min-width: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 10px 12px;
+    }
+
+    .panel-body.no-scroll-stage {
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .panel-foot {
+      flex: 0 0 auto;
+      padding: 7px 12px;
+      border-top: 1px solid var(--border-soft);
+      background: var(--bg-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    /* Search Input & Filter Chips */
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+      width: 100%;
+      min-width: 0;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 11px;
+      color: var(--text-muted);
+      pointer-events: none;
+      display: flex;
+    }
+
+    .search-input {
+      width: 100%;
+      min-width: 0;
+      height: 38px;
+      padding: 0 34px 0 34px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 14px;
+      font-weight: 500;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--brand-accent);
+      box-shadow: 0 0 0 3px var(--brand-soft);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 7px;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: none;
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+    }
+    .search-clear.show { display: inline-flex; }
+    .search-clear:hover { color: var(--text-primary); background: var(--border-soft); }
+
+    .chip-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+
+    .chip-row.single-line {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 1px;
+    }
+    .chip-row.single-line::-webkit-scrollbar { display: none; }
+
+    .filter-chip {
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex: 0 0 auto;
+      transition: all 0.12s ease;
+    }
+
+    .filter-chip:hover {
+      border-color: var(--brand-accent);
+      color: var(--brand-accent);
+    }
+
+    .filter-chip.active {
+      background: var(--brand-accent);
+      border-color: var(--brand-accent);
+      color: #fff;
+    }
+
+    .quick-chip {
+      border: 1px dashed var(--border);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 2px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+      flex: 0 0 auto;
+    }
+    .quick-chip:hover {
+      border-style: solid;
+      border-color: var(--brand-accent);
+      color: var(--brand-accent);
+      background: var(--brand-soft);
+    }
+
+    /* Status Badges */
+    .st-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      white-space: nowrap;
+      flex: 0 0 auto;
+      line-height: 1.3;
+    }
+    .st-ALL  { color: var(--st-all);  background: var(--st-all-bg);  border-color: var(--st-all-bd); }
+    .st-IC   { color: var(--st-ic);   background: var(--st-ic-bg);   border-color: var(--st-ic-bd); }
+    .st-COND { color: var(--st-cond); background: var(--st-cond-bg); border-color: var(--st-cond-bd); }
+    .st-P1   { color: var(--st-p1);   background: var(--st-p1-bg);   border-color: var(--st-p1-bd); }
+    .st-MON  { color: var(--st-mon);  background: var(--st-mon-bg);  border-color: var(--st-mon-bd); }
+    .st-OK   { color: var(--st-ok);   background: var(--st-ok-bg);   border-color: var(--st-ok-bd); }
+
+    .wada-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .tag-2027 {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: linear-gradient(135deg, #0d9488, #0284c7);
+      color: #fff;
+      white-space: nowrap;
+    }
+
+    /* Drug Result Cards — Crisp, Bounded, Zero-Clip */
+    .result-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      min-width: 0;
+      padding: 2px;
+    }
+
+    .drug-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-left-width: 4px;
+      border-radius: var(--r-md);
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      cursor: pointer;
+      transition: border-color 0.14s ease, background 0.14s ease, box-shadow 0.14s ease;
+      min-width: 0;
+      width: 100%;
+    }
+
+    .drug-card:hover {
+      background: var(--bg-subtle);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .drug-card.selected {
+      border-color: var(--brand-accent);
+      background: var(--brand-soft);
+      box-shadow: 0 0 0 1px var(--brand-accent);
+    }
+
+    .drug-card.b-ALL  { border-left-color: var(--st-all); }
+    .drug-card.b-IC   { border-left-color: var(--st-ic); }
+    .drug-card.b-COND { border-left-color: var(--st-cond); }
+    .drug-card.b-P1   { border-left-color: var(--st-p1); }
+    .drug-card.b-MON  { border-left-color: var(--st-mon); }
+    .drug-card.b-OK   { border-left-color: var(--st-ok); }
+
+    .drug-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .drug-name-zh {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .drug-card-mid {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      font-size: 11.5px;
+      color: var(--text-secondary);
+    }
+
+    .drug-ing-preview {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+      flex: 1 1 auto;
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+
+    .drug-meta-pill {
+      font-size: 10.5px;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      color: var(--text-muted);
+      white-space: nowrap;
+      flex: 0 0 auto;
+    }
+
+    /* Direct Substance Match Card (for S0 Peptides / SARMs / Unregistered Chemicals) */
+    .direct-rule-card {
+      background: var(--st-all-bg);
+      border: 1.5px solid var(--st-all-bd);
+      border-radius: var(--r-md);
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      cursor: pointer;
+      min-width: 0;
+    }
+    .direct-rule-card.is-mon {
+      background: var(--st-mon-bg);
+      border-color: var(--st-mon-bd);
+    }
+
+    /* Pagination Bar */
+    .pager {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+      min-width: 0;
+    }
+
+    .pager-info {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .pager-btns {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex: 0 0 auto;
+    }
+
+    .pager-btn {
+      height: 28px;
+      padding: 0 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pager-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .pager-btn:not(:disabled):hover {
+      border-color: var(--brand-accent);
+      color: var(--brand-accent);
+    }
+
+    /* Detail Inspector */
+    .detail-hero {
+      border-radius: var(--r-md);
+      border: 1px solid var(--border);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 10px;
+      min-width: 0;
+    }
+    .detail-hero.h-ALL  { background: var(--st-all-bg);  border-color: var(--st-all-bd); }
+    .detail-hero.h-IC   { background: var(--st-ic-bg);   border-color: var(--st-ic-bd); }
+    .detail-hero.h-COND { background: var(--st-cond-bg); border-color: var(--st-cond-bd); }
+    .detail-hero.h-P1   { background: var(--st-p1-bg);   border-color: var(--st-p1-bd); }
+    .detail-hero.h-MON  { background: var(--st-mon-bg);  border-color: var(--st-mon-bd); }
+    .detail-hero.h-OK   { background: var(--st-ok-bg);   border-color: var(--st-ok-bd); }
+
+    .detail-title {
+      font-size: 17px;
+      font-weight: 800;
+      margin: 0;
+      line-height: 1.3;
+      word-break: break-word;
+    }
+
+    .detail-en {
+      font-size: 12px;
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      word-break: break-word;
+    }
+
+    .verdict-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .verdict-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-sm);
+      padding: 7px 9px;
+      min-width: 0;
+    }
+
+    .verdict-lbl {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .verdict-val {
+      font-size: 13px;
+      font-weight: 800;
+      word-break: break-word;
+    }
+
+    .sec-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--r-md);
+      padding: 10px 12px;
+      margin-bottom: 9px;
+      min-width: 0;
+    }
+
+    .sec-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-secondary);
+      margin: 0 0 6px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .ing-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 7px;
+      padding: 7px 9px;
+      margin-bottom: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+    .ing-item:last-child { margin-bottom: 0; }
+
+    .ing-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+
+    .ing-name {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      word-break: break-word;
+    }
+
+    .meta-kv-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px 10px;
+      font-size: 12px;
+    }
+
+    .meta-kv { min-width: 0; }
+    .meta-k { color: var(--text-muted); font-size: 11px; display: block; }
+    .meta-v { font-weight: 600; word-break: break-word; }
+
+    /* Buttons */
+    .btn {
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 12.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.14s ease;
+      white-space: nowrap;
+    }
+    .btn:hover { border-color: var(--brand-accent); color: var(--brand-accent); }
+    .btn-primary {
+      background: var(--brand-accent);
+      border-color: var(--brand-accent);
+      color: #fff;
+    }
+    .btn-primary:hover {
+      background: var(--brand-accent-hover);
+      border-color: var(--brand-accent-hover);
+      color: #fff;
+    }
+    .btn-danger {
+      color: var(--st-all);
+      border-color: var(--st-all-bd);
+      background: var(--st-all-bg);
+    }
+    .btn-sm { height: 28px; padding: 0 9px; font-size: 11.5px; }
+
+    /* Sub-tabs (Consistent across Calculators & Guide) */
+    .subtab-bar {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 10px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 4px;
+      min-width: 0;
+    }
+
+    .subtab-btn {
+      flex: 1 1 0;
+      min-width: 0;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 6px 8px;
+      border-radius: 7px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: all 0.14s ease;
+      text-align: center;
+    }
+
+    .subtab-btn.active {
+      background: var(--brand-accent);
+      color: #fff;
+      box-shadow: var(--shadow-xs);
+    }
+
+    /* Form Controls (Zero-Clip) */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .field.full { grid-column: 1 / -1; }
+
+    .field label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .ctrl {
+      width: 100%;
+      min-width: 0;
+      height: 36px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 13.5px;
+      font-weight: 500;
+      outline: none;
+    }
+
+    .ctrl:focus {
+      border-color: var(--brand-accent);
+      box-shadow: 0 0 0 2px var(--brand-soft);
+    }
+
+    textarea.ctrl {
+      height: auto;
+      padding: 8px 10px;
+      resize: none;
+      line-height: 1.5;
+    }
+
+    /* KPI Summary Strip */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 10px;
+      min-width: 0;
+    }
+
+    .kpi-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      padding: 8px 10px;
+      min-width: 0;
+      text-align: center;
+    }
+
+    .kpi-num {
+      font-size: 18px;
+      font-weight: 800;
+      font-family: var(--font-mono);
+      line-height: 1.15;
+    }
+
+    .kpi-lbl {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Alert Banners */
+    .alert-box {
+      border-radius: var(--r-md);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      font-size: 12.5px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+    .alert-box.a-ALL  { background: var(--st-all-bg);  border-color: var(--st-all-bd);  color: var(--text-primary); }
+    .alert-box.a-IC   { background: var(--st-ic-bg);   border-color: var(--st-ic-bd);   color: var(--text-primary); }
+    .alert-box.a-COND { background: var(--st-cond-bg); border-color: var(--st-cond-bd); color: var(--text-primary); }
+    .alert-box.a-OK   { background: var(--st-ok-bg);   border-color: var(--st-ok-bd);   color: var(--text-primary); }
+    .alert-box.a-MON  { background: var(--st-mon-bg);  border-color: var(--st-mon-bd);  color: var(--text-primary); }
+
+    /* Guide Cards Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+      min-width: 0;
+      padding: 2px;
+    }
+
+    .guide-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .guide-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .guide-card-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .guide-card-desc {
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.45;
+      word-break: break-word;
+    }
+
+    /* Modals & Mobile Detail Sheet */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.56);
+      backdrop-filter: blur(2px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 90;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      width: 100%;
+      max-width: 560px;
+      max-height: calc(100dvh - 28px);
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-head {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--bg-subtle);
+    }
+
+    .modal-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      margin: 0;
+    }
+
+    .modal-body {
+      padding: 12px 14px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .modal-foot {
+      padding: 10px 14px;
+      border-top: 1px solid var(--border-soft);
+      background: var(--bg-subtle);
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 72px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: #0f172a;
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 120;
+      max-width: calc(100vw - 28px);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Empty State */
+    .empty-state {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 18px;
+      color: var(--text-muted);
+      gap: 6px;
+    }
+
+    /* Mobile Bottom Tab Bar (Hidden on Desktop) */
+    .mobile-nav {
+      display: none;
+      flex: 0 0 auto;
+      height: calc(var(--mob-nav-h) + env(safe-area-inset-bottom, 0px));
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      z-index: 40;
+    }
+
+    .mob-nav-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      font-size: 11px;
+      font-weight: 700;
+      position: relative;
+      padding: 4px 2px;
+      min-width: 0;
+    }
+
+    .mob-nav-btn.active {
+      color: var(--brand-accent);
+    }
+
+    .mob-nav-btn.active::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 20%;
+      right: 20%;
+      height: 2.5px;
+      border-radius: 0 0 4px 4px;
+      background: var(--brand-accent);
+    }
+
+    .mob-badge {
+      position: absolute;
+      top: 4px;
+      right: calc(50% - 20px);
+      background: var(--st-all);
+      color: #fff;
+      font-size: 9.5px;
+      font-weight: 800;
+      min-width: 16px;
+      height: 16px;
+      padding: 0 4px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Mobile Full-Viewport Detail Drawer (Zero Outer Scroll) */
+    .mob-detail-overlay {
+      display: none;
+    }
+
+    /* Calc Layout Desktop */
+    .calc-grid-desk {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+
+    /* =========================================================================
+       MOBILE ONE-PAGE ZERO-SCROLL OPTIMIZATION (≤ 860px)
+       ========================================================================= */
+    @media (max-width: 860px) {
+      .app-header {
+        height: var(--mob-header-h);
+        padding: 0 10px;
+      }
+      .brand-logo { width: 28px; height: 28px; border-radius: 8px; }
+      .brand-title { font-size: 14px; }
+      .brand-sub { display: none; }
+      .desk-nav { display: none; }
+      .icon-btn .btn-lbl { display: none; }
+      .icon-btn { height: 30px; width: 32px; padding: 0; }
+
+      .context-bar {
+        padding: 5px 10px;
+        gap: 6px;
+      }
+      .ctx-meta { display: none; }
+      .seg-btn { padding: 3px 8px; font-size: 11.5px; }
+      .ctx-select { height: 28px; font-size: 12px; }
+      .ctx-select-wrap { max-width: none; }
+
+      .tab-view {
+        padding: 8px 10px;
+      }
+
+      .mobile-nav {
+        display: grid;
+      }
+
+      /* Search Tab: Single-Column Zero-Scroll Paginated Stage */
+      .split-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 8px;
+      }
+      #searchDetailPane {
+        display: none;
+      }
+
+      /* Bag Tab: Compact Single-Screen Layout */
+      #bagSplitGrid {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        flex: 1 1 auto;
+        min-height: 0;
+      }
+      #bagLeftPane {
+        flex: 1 1 auto;
+        min-height: 0;
+      }
+      #bagRightPane {
+        flex: 0 0 auto;
+        max-height: 44%;
+      }
+
+      .panel-head { padding: 8px 10px; gap: 6px; }
+      .panel-body { padding: 7px 9px; }
+      .panel-foot { padding: 6px 10px; }
+
+      .search-input { height: 35px; font-size: 14px; }
+      .drug-card { padding: 6px 9px; gap: 3px; }
+      .drug-name-zh { font-size: 13px; }
+      .st-badge { font-size: 10.5px; padding: 1.5px 7px; }
+
+      .subtab-bar { margin-bottom: 7px; padding: 3px; gap: 4px; }
+      .subtab-btn { font-size: 11.5px; padding: 5px 4px; }
+
+      .cards-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 7px;
+      }
+      .guide-card { padding: 8px 10px; gap: 3px; }
+      .guide-card-desc {
+        font-size: 11.5px;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+
+      .calc-grid-desk {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .form-grid { gap: 7px; }
+      .ctrl { height: 33px; font-size: 13px; padding: 0 8px; }
+      .kpi-strip { gap: 6px; margin-bottom: 7px; }
+      .kpi-box { padding: 6px 5px; }
+      .kpi-num { font-size: 15px; }
+
+      /* Mobile Full-Viewport Detail Sheet */
+      .mob-detail-overlay {
+        position: fixed;
+        inset: 0;
+        background: var(--bg-app);
+        z-index: 80;
+        display: none;
+        flex-direction: column;
+        height: 100dvh;
+        width: 100vw;
+        overflow: hidden;
+      }
+      .mob-detail-overlay.open {
+        display: flex;
+      }
+      .mob-detail-head {
+        flex: 0 0 auto;
+        height: var(--mob-header-h);
+        background: var(--bg-surface);
+        border-bottom: 1px solid var(--border);
+        padding: 0 10px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .mob-detail-body {
+        flex: 1 1 auto;
+        min-height: 0;
+        padding: 8px 10px;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+      }
+      .mob-detail-foot {
+        flex: 0 0 auto;
+        padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px));
+        background: var(--bg-surface);
+        border-top: 1px solid var(--border);
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ==================== HEADER ==================== -->
+    <header class="app-header">
+      <div class="brand-group">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title">
+            <span>台灣運動禁藥查詢系統</span>
+            <span class="year-pill">WADA 2027</span>
+          </div>
+          <div class="brand-sub" id="headerSub">TFDA 最新藥品資料庫 × WADA 2027 禁用清單與監控計畫</div>
+        </div>
+      </div>
+
+      <!-- Desktop Navigation -->
+      <nav class="desk-nav" aria-label="主功能導覽">
+        <button class="desk-nav-btn active" data-tab="search">🔍 藥品查詢</button>
+        <button class="desk-nav-btn" data-tab="bag">📋 處方袋檢核 <span class="nav-badge" id="deskBagCount" style="display:none">0</span></button>
+        <button class="desk-nav-btn" data-tab="calc">🧮 洗脫與劑量工具</button>
+        <button class="desk-nav-btn" data-tab="guide">📖 2027 清單與替代</button>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="btnSyncModal" title="Google Sheet 雲端資料庫設定與同步">
+          <span class="sync-dot" id="syncDot"></span>
+          <span class="btn-lbl" id="syncBtnLbl">雲端資料庫</span>
+        </button>
+        <button class="icon-btn" id="btnTheme" title="切換深色／淺色模式" aria-label="切換深色模式">
+          <span id="themeIcon">🌙</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ==================== CONTEXT BAR (Always synced across Search & Bag) ==================== -->
+    <div class="context-bar" id="contextBar">
+      <div class="ctx-group">
+        <div class="seg-control" role="group" aria-label="查詢時期">
+          <button class="seg-btn active" data-period="IC">🏁 賽內</button>
+          <button class="seg-btn" data-period="OOC">🏋️ 賽外</button>
+        </div>
+        <div class="ctx-select-wrap">
+          <select id="sportSelect" class="ctx-select" aria-label="選擇運動項目">
+            <option value="GENERAL">一般運動項目（非 P1）</option>
+            <option value="P1_ALL">🎯 射箭 / 射擊（P1 賽內外皆禁）</option>
+            <option value="P1_IC">⛳ 高爾夫 / 撞球 / 飛鏢 / 賽車 / 水中（P1 賽內禁）</option>
+          </select>
+          <span class="ctx-select-arrow">▼</span>
+        </div>
+      </div>
+      <div class="ctx-meta" id="ctxMeta">
+        <span id="dbCountLbl">載入 TFDA 藥品資料庫中...</span>
+      </div>
+    </div>
+
+    <!-- ==================== MAIN STAGE ==================== -->
+    <main class="main-stage">
+
+      <!-- TAB 1: 藥品查詢 (Drug & Ingredient Search) -->
+      <section class="tab-view active" id="tab-search" aria-label="藥品查詢">
+        <div class="split-grid">
+          <!-- Left: Search + Filters + Paginated List -->
+          <div class="panel">
+            <div class="panel-head">
+              <div class="search-box">
+                <span class="search-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                </span>
+                <input type="text" id="searchInput" class="search-input" placeholder="輸入中文/英文品名、主成分、許可證字號或 BPC-157..." autocomplete="off" />
+                <button class="search-clear" id="btnClearSearch" aria-label="清除搜尋">✕</button>
+              </div>
+              <div class="chip-row single-line" id="statusFilterRow">
+                <button class="filter-chip active" data-filter="ALL">全部品項</button>
+                <button class="filter-chip" data-filter="PROHIBITED_ALL">🔴 全年禁用</button>
+                <button class="filter-chip" data-filter="PROHIBITED_IC">🟠 賽內禁用</button>
+                <button class="filter-chip" data-filter="CONDITIONAL">🟡 閾值/限途徑</button>
+                <button class="filter-chip" data-filter="PROHIBITED_P1">🟣 P1項目</button>
+                <button class="filter-chip" data-filter="MONITORED">🔵 2027監控</button>
+                <button class="filter-chip" data-filter="UPDATE_2027">🆕 2027新增</button>
+                <button class="filter-chip" data-filter="PERMITTED">🟢 允許使用</button>
+              </div>
+              <div class="chip-row single-line" id="quickSearchRow">
+                <span style="font-size:11px;color:var(--text-muted);font-weight:700;flex:0 0 auto;">快查:</span>
+                <button class="quick-chip" data-q="普拿疼伏冒">普拿疼伏冒</button>
+                <button class="quick-chip" data-q="康速龍">康速龍</button>
+                <button class="quick-chip" data-q="備勞喘">備勞喘</button>
+                <button class="quick-chip" data-q="心律">心律錠</button>
+                <button class="quick-chip" data-q="Finerenone">可申達(2027)</button>
+                <button class="quick-chip" data-q="Semaglutide">胰妥讚</button>
+                <button class="quick-chip" data-q="Tramadol">Tramadol</button>
+                <button class="quick-chip" data-q="BPC-157">BPC-157</button>
+                <button class="quick-chip" data-q="陰道">陰道類固醇</button>
+              </div>
+            </div>
+
+            <div class="panel-body no-scroll-stage" id="searchListStage">
+              <div id="directRuleSlot"></div>
+              <div class="result-list" id="searchResults" style="flex:1 1 auto;min-height:0;overflow:hidden;"></div>
+            </div>
+
+            <div class="panel-foot">
+              <div class="pager">
+                <span class="pager-info" id="searchPagerInfo">準備就緒</span>
+                <div class="pager-btns">
+                  <button class="pager-btn" id="btnPrevPage">◀ 上頁</button>
+                  <button class="pager-btn" id="btnNextPage">下頁 ▶</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right (Desktop): Rich Clinical Detail Inspector -->
+          <div class="panel" id="searchDetailPane">
+            <div class="panel-head" style="flex-direction:row;align-items:center;justify-content:space-between;">
+              <span style="font-size:13px;font-weight:800;">藥品成分拆解與 WADA 2027 判定報告</span>
+              <div style="display:flex;gap:6px;" id="deskDetailActions"></div>
+            </div>
+            <div class="panel-body" id="deskDetailBody">
+              <div class="empty-state">
+                <div style="font-size:32px;">🛡️</div>
+                <div style="font-weight:800;color:var(--text-primary);font-size:15px;">即時查詢全台 TFDA 現役藥品 × WADA 2027 清單</div>
+                <div style="font-size:12.5px;max-width:380px;">請由左側搜尋任一藥品名稱、英文學名或許可證字號，即可查看逐項成分比對、給藥途徑判定、洗脫期／劑量閾值與安全替代建議。</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: 處方袋批次檢核 (Multi-Drug Prescription Checker) -->
+      <section class="tab-view" id="tab-bag" aria-label="處方袋檢核">
+        <div class="split-grid" id="bagSplitGrid">
+          <div class="panel" id="bagLeftPane">
+            <div class="panel-head" style="flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap;">
+              <div style="display:flex;align-items:center;gap:6px;min-width:0;">
+                <span style="font-size:13.5px;font-weight:800;">📋 選手處方袋清單</span>
+                <span class="wada-tag" id="bagTotalTag">0 項</span>
+              </div>
+              <div style="display:flex;gap:5px;">
+                <button class="btn btn-sm btn-primary" id="btnOpenBatchPaste">＋ 批次貼上</button>
+                <button class="btn btn-sm btn-danger" id="btnClearBag">清空</button>
+              </div>
+            </div>
+            <div class="panel-body no-scroll-stage" id="bagListBody"></div>
+            <div class="panel-foot">
+              <div class="pager">
+                <span class="pager-info" id="bagPagerInfo">0 筆藥品</span>
+                <div class="pager-btns">
+                  <button class="pager-btn" id="btnBagPrev">◀</button>
+                  <button class="pager-btn" id="btnBagNext">▶</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel" id="bagRightPane">
+            <div class="panel-head" style="flex-direction:row;align-items:center;justify-content:space-between;">
+              <span style="font-size:13.5px;font-weight:800;">⚡ 整袋交叉風險總評</span>
+              <div style="display:flex;gap:5px;">
+                <button class="btn btn-sm btn-primary" id="btnCopyBagLine">📋 複製衛教版</button>
+                <button class="btn btn-sm" id="btnCopyBagPro">🩺 專業版</button>
+              </div>
+            </div>
+            <div class="panel-body" id="bagAnalysisBody"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: 臨床計算與檢核工具 (S9 Washout / S3 Inhaler / TUE & IV M2.2) -->
+      <section class="tab-view" id="tab-calc" aria-label="洗脫與劑量工具">
+        <div class="subtab-bar" id="calcSubtabs">
+          <button class="subtab-btn active" data-calc="s9">⏱️ S9 類固醇洗脫期</button>
+          <button class="subtab-btn" data-calc="s3">💨 S3 吸入劑上限</button>
+          <button class="subtab-btn" data-calc="tue">💉 M2.2 輸液與 TUE</button>
+        </div>
+
+        <div class="panel" style="flex:1 1 auto;min-height:0;">
+          <div class="panel-body" id="calcBody" style="display:flex;flex-direction:column;gap:10px;">
+            <!-- S9 Washout Calculator -->
+            <div id="calc-s9" class="calc-pane">
+              <div class="form-grid" style="margin-bottom:10px;">
+                <div class="field">
+                  <label for="s9Drug">類固醇成分</label>
+                  <select id="s9Drug" class="ctrl">
+                    <option value="prednisolone">Prednisolone / Prednisone（普立朗/康速龍）</option>
+                    <option value="methylprednisolone">Methylprednisolone（美德龍）</option>
+                    <option value="dexamethasone">Dexamethasone（地塞米松）</option>
+                    <option value="betamethasone">Betamethasone（貝他米松）</option>
+                    <option value="triamcinolone">Triamcinolone acetonide（康寧樂/長效針）</option>
+                    <option value="hydrocortisone">Hydrocortisone / 其他一般類固醇</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="s9Route">給藥途徑</label>
+                  <select id="s9Route" class="ctrl">
+                    <option value="oral">口服（含口內膏／舌下）</option>
+                    <option value="im">肌肉注射（IM）</option>
+                    <option value="local_inj">局部注射（關節／肌腱／皮內）</option>
+                    <option value="iv">靜脈注射（IV）</option>
+                    <option value="rectal">直腸栓劑／灌腸</option>
+                    <option value="vaginal">🆕 陰道給藥（2027 新增允許）</option>
+                    <option value="topical">皮膚外用／吸入／鼻噴／眼耳用</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="s9LastDate">最後用藥日期</label>
+                  <input type="date" id="s9LastDate" class="ctrl" />
+                </div>
+                <div class="field">
+                  <label for="s9CompDate">比賽日期（賽內前晚 23:59 起算）</label>
+                  <input type="date" id="s9CompDate" class="ctrl" />
+                </div>
+              </div>
+              <div id="s9ResultBox"></div>
+            </div>
+
+            <!-- S3 Inhaler Limit Checker -->
+            <div id="calc-s3" class="calc-pane" style="display:none;">
+              <div class="form-grid" style="margin-bottom:10px;">
+                <div class="field full">
+                  <label for="s3Drug">S3 允許吸入劑成分（WADA 2027 規範）</label>
+                  <select id="s3Drug" class="ctrl">
+                    <option value="salbutamol">Salbutamol（沙丁胺醇，如 Ventolin 100mcg/puff）</option>
+                    <option value="formoterol">Formoterol（福莫特羅，如 Symbicort 4.5mcg / Foster 6mcg）</option>
+                    <option value="salmeterol">Salmeterol（沙美特羅，如 Seretide 25/50mcg — 2027 含 8h 上限）</option>
+                    <option value="vilanterol">Vilanterol（維蘭特羅，如 Relvar Ellipta 25mcg）</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="s3PerPuff">每吸劑量（mcg/吸）</label>
+                  <input type="number" id="s3PerPuff" class="ctrl" value="100" step="0.5" min="1" />
+                </div>
+                <div class="field">
+                  <label for="s3PuffsWindow" id="s3WindowLbl">任 8 小時內吸數</label>
+                  <input type="number" id="s3PuffsWindow" class="ctrl" value="2" min="0" />
+                </div>
+                <div class="field">
+                  <label for="s3Puffs24">24 小時總吸數</label>
+                  <input type="number" id="s3Puffs24" class="ctrl" value="4" min="0" />
+                </div>
+                <div class="field">
+                  <label for="s3WithDiuretic">是否併用 S5 利尿劑？</label>
+                  <select id="s3WithDiuretic" class="ctrl">
+                    <option value="no">否（未併用）</option>
+                    <option value="yes">是（含複方降血壓利尿劑）</option>
+                  </select>
+                </div>
+              </div>
+              <div id="s3ResultBox"></div>
+            </div>
+
+            <!-- M2.2 IV Infusion & TUE Checker -->
+            <div id="calc-tue" class="calc-pane" style="display:none;">
+              <div class="form-grid" style="margin-bottom:10px;">
+                <div class="field">
+                  <label for="ivVol">12 小時內靜脈輸液總量（mL）</label>
+                  <input type="number" id="ivVol" class="ctrl" value="500" min="0" step="10" />
+                </div>
+                <div class="field">
+                  <label for="ivSetting">施打情境</label>
+                  <select id="ivSetting" class="ctrl">
+                    <option value="clinic">一般診所／恢復點滴／賽場補水</option>
+                    <option value="hospital">醫院急診或住院治療／手術／臨床診斷檢查</option>
+                  </select>
+                </div>
+                <div class="field full">
+                  <label for="ivHasBanned">輸液中是否含有 WADA 禁用成分（如類固醇、利尿劑、禁藥）？</label>
+                  <select id="ivHasBanned" class="ctrl">
+                    <option value="no">否（僅生理食鹽水／葡萄糖／維他命／允許藥物）</option>
+                    <option value="yes">是（含 S9 注射類固醇或任何禁用成分）</option>
+                  </select>
+                </div>
+              </div>
+              <div id="ivResultBox"></div>
+              <div class="sec-card" style="margin-top:8px;margin-bottom:0;">
+                <div class="sec-title"><span>📄 TUE（治療用途豁免）必備檢核四原則</span></div>
+                <div style="font-size:12px;color:var(--text-secondary);line-height:1.5;">
+                  1. 具備明確醫療診斷且不使用該藥物將顯著損害健康。<br/>
+                  2. 治療劑量下不會產生超出恢復正常健康狀態以外的額外運動表現增益。<br/>
+                  3. 無合理可替代之 WADA 允許用藥。<br/>
+                  4. 需備妥完整病歷、檢驗/影像報告與專科醫師證明（一般須賽前至少 30 天向中華運動禁藥防制基金會 CTADA 提出）。
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: WADA 2027 清單與安全替代 (Guide & Safe Alternatives) -->
+      <section class="tab-view" id="tab-guide" aria-label="2027 清單與替代">
+        <div class="subtab-bar" id="guideSubtabs">
+          <button class="subtab-btn active" data-guide="u2027">🆕 2027 變動</button>
+          <button class="subtab-btn" data-guide="rules">📚 禁用清單</button>
+          <button class="subtab-btn" data-guide="alts">💊 安全替代</button>
+          <button class="subtab-btn" data-guide="p1">🎯 P1 與洗脫</button>
+        </div>
+
+        <div class="panel" style="flex:1 1 auto;min-height:0;">
+          <div class="panel-head" id="guideFilterHead" style="display:none;flex-direction:row;align-items:center;gap:8px;">
+            <input type="text" id="guideSearch" class="ctrl" style="height:32px;flex:1 1 auto;" placeholder="篩選類別、成分、症狀或運動項目..." />
+            <select id="guideCatFilter" class="ctrl" style="height:32px;width:130px;flex:0 0 auto;display:none;">
+              <option value="ALL">全部類別</option>
+              <option value="S0">S0 未核准</option>
+              <option value="S1">S1 同化性</option>
+              <option value="S2">S2 胜肽荷爾蒙</option>
+              <option value="S3">S3 β2促效劑</option>
+              <option value="S4">S4 代謝調節</option>
+              <option value="S5">S5 利尿劑</option>
+              <option value="S6">S6 興奮劑</option>
+              <option value="S7">S7 麻醉劑</option>
+              <option value="S8">S8 大麻類</option>
+              <option value="S9">S9 類固醇</option>
+              <option value="M">M1-M3 方法</option>
+              <option value="P1">P1 乙型阻斷</option>
+              <option value="MON">2027 監控</option>
+            </select>
+          </div>
+
+          <div class="panel-body no-scroll-stage" id="guideStage">
+            <div class="cards-grid" id="guideCards" style="flex:1 1 auto;min-height:0;overflow:hidden;align-content:start;"></div>
+          </div>
+
+          <div class="panel-foot">
+            <div class="pager">
+              <span class="pager-info" id="guidePagerInfo">第 1 頁</span>
+              <div class="pager-btns">
+                <button class="pager-btn" id="btnGuidePrev">◀ 上頁</button>
+                <button class="pager-btn" id="btnGuideNext">下頁 ▶</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== MOBILE BOTTOM NAVIGATION (Zero-Scroll Shell) ==================== -->
+    <nav class="mobile-nav" aria-label="手機版主導覽">
+      <button class="mob-nav-btn active" data-tab="search">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <span>查藥品</span>
+      </button>
+      <button class="mob-nav-btn" data-tab="bag">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="m9 14 2 2 4-4"/></svg>
+        <span>處方袋</span>
+        <span class="mob-badge" id="mobBagCount" style="display:none">0</span>
+      </button>
+      <button class="mob-nav-btn" data-tab="calc">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="8.01" y2="11"/><line x1="12" y1="11" x2="12.01" y2="11"/><line x1="16" y1="11" x2="16.01" y2="11"/><line x1="8" y1="15" x2="8.01" y2="15"/><line x1="12" y1="15" x2="12.01" y2="15"/><line x1="16" y1="15" x2="16.01" y2="15"/></svg>
+        <span>計算工具</span>
+      </button>
+      <button class="mob-nav-btn" data-tab="guide">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+        <span>2027指南</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ==================== MOBILE FULL-SCREEN DETAIL DRAWER ==================== -->
+  <div class="mob-detail-overlay" id="mobDetailOverlay" aria-hidden="true">
+    <div class="mob-detail-head">
+      <button class="btn btn-sm" id="btnCloseMobDetail">◀ 返回清單</button>
+      <span style="font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" id="mobDetailHeadTitle">藥品判定詳情</span>
+      <span class="year-pill">2027</span>
+    </div>
+    <div style="padding:7px 10px 0;">
+      <div class="subtab-bar" id="mobDetailSubtabs" style="margin-bottom:0;">
+        <button class="subtab-btn active" data-dtab="summary">判定總覽</button>
+        <button class="subtab-btn" data-dtab="ing">成分拆解</button>
+        <button class="subtab-btn" data-dtab="info">許可證與建議</button>
+      </div>
+    </div>
+    <div class="mob-detail-body" id="mobDetailBody"></div>
+    <div class="mob-detail-foot" id="mobDetailFoot"></div>
+  </div>
+
+  <!-- ==================== BATCH PASTE MODAL ==================== -->
+  <div class="modal-backdrop" id="batchModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 class="modal-title">📋 批次貼上處方藥名或成分</h3>
+        <button class="btn btn-sm" id="btnCloseBatchModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div style="font-size:12px;color:var(--text-secondary);">每行輸入一個中文品名、英文品名、學名或許可證字號（亦支援逗號、分號分隔），系統會自動比對 TFDA 現役品項並加入處方袋：</div>
+        <textarea id="batchTextarea" class="ctrl" rows="6" placeholder="範例：&#10;普拿疼伏冒加強錠&#10;康速龍錠&#10;心律錠&#10;Traceton&#10;猛健樂"></textarea>
+      </div>
+      <div class="modal-foot">
+        <button class="btn" id="btnBatchSample">填入示範處方</button>
+        <button class="btn btn-primary" id="btnRunBatch">立即解析加入</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== GOOGLE SHEET SYNC MODAL ==================== -->
+  <div class="modal-backdrop" id="syncModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 class="modal-title">☁️ Google Sheet 後端雲端資料庫</h3>
+        <button class="btn btn-sm" id="btnCloseSyncModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="kpi-strip" id="syncKpiStrip"></div>
+        <div class="sec-card" style="margin-bottom:0;">
+          <div class="sec-title"><span>資料庫狀態與來源</span><span class="st-badge st-OK" id="syncStateBadge">已就緒</span></div>
+          <div style="font-size:12px;color:var(--text-secondary);line-height:1.55;" id="syncStatusText"></div>
+        </div>
+        <div class="field">
+          <label for="inputSheetId">Google Sheet 試算表 ID（已預先綁定本系統後端）</label>
+          <input type="text" id="inputSheetId" class="ctrl" />
+        </div>
+        <div class="field">
+          <label for="inputGasUrl">選填：Apps Script Web App 網址（若試算表維持私人權限時使用）</label>
+          <input type="text" id="inputGasUrl" class="ctrl" placeholder="https://script.google.com/macros/s/.../exec" />
+        </div>
+        <div style="font-size:11.5px;color:var(--text-muted);line-height:1.45;">
+          💡 <strong>即時同步提示</strong>：將試算表共用權限設為「知道連結的任何人皆可檢視」，或部署本專案 <code>apps-script/Code.gs</code> 後，只要於試算表更新規則或新品項，各裝置點選下方「立即雲端同步」即可更新（未公開或離線時自動無縫使用內建完整 TFDA 19,456 筆唯一許可證資料庫）。
+        </div>
+      </div>
+      <div class="modal-foot" style="justify-content:space-between;flex-wrap:wrap;">
+        <a id="openSheetLink" class="btn" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">📊 開啟 Google Sheet</a>
+        <div style="display:flex;gap:6px;">
+          <button class="btn" id="btnClearCache">重設快取</button>
+          <button class="btn btn-primary" id="btnDoSync">🔄 立即雲端同步</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+  (() => {
+    'use strict';
+
+    /* =========================================================================
+       Configuration — Bound to Google Sheet Backend & GitHub Pages Static Data
+       ========================================================================= */
+    const DEFAULT_SHEET_CONFIG = {
+      sheetId: '1lkqW27YIJT7l_N2ricEVPegNNLPYwZd0rbr7QATuYAE',
+      gids: {
+        config: '0',
+        rules: '1131157813',
+        drugs: '1771738797',
+        alternatives: '2139645180',
+        matrix: '858673435'
+      },
+      appsScriptUrl: ''
+    };
+
+    const ROUTE_ZH = {
+      oral: '口服',
+      oromucosal: '口腔黏膜／口內膏',
+      injectable: '注射（針劑）',
+      inhaled: '口腔吸入',
+      nasal: '鼻用',
+      ophthalmic: '眼用',
+      otic: '耳用',
+      topical: '皮膚外用',
+      transdermal: '穿皮貼片（全身吸收）',
+      vaginal: '陰道給藥',
+      rectal: '直腸給藥'
+    };
+
+    const STATUS_META = {
+      PROHIBITED_ALL: { label: '全年禁用', badge: '🔴 全年禁用', cls: 'ALL', rank: 6 },
+      PROHIBITED_IC:  { label: '賽內禁用', badge: '🟠 賽內禁用', cls: 'IC',  rank: 5 },
+      CONDITIONAL:    { label: '閾值/限途徑', badge: '🟡 閾值/限途徑', cls: 'COND', rank: 4 },
+      PROHIBITED_P1:  { label: 'P1 特定項目', badge: '🟣 P1 項目禁', cls: 'P1', rank: 3 },
+      MONITORED:      { label: '2027 監控', badge: '🔵 2027監控(允許)', cls: 'MON', rank: 2 },
+      PERMITTED_EX:   { label: '允許(途徑例外)', badge: '🟢 允許(途徑例外)', cls: 'OK', rank: 1 },
+      PERMITTED:      { label: '允許使用', badge: '🟢 允許使用', cls: 'OK', rank: 0 }
+    };
+
+    /* =========================================================================
+       App State
+       ========================================================================= */
+    const state = {
+      tab: 'search',
+      period: 'IC',      // IC | OOC
+      sport: 'GENERAL',  // GENERAL | P1_ALL | P1_IC
+      filter: 'ALL',
+      query: '',
+      page: 1,
+      pageSize: 8,
+      selectedDrugLic: null,
+      mobDetailTab: 'summary',
+
+      bag: [],           // array of drug objects
+      bagPage: 1,
+
+      calcTab: 's9',
+      guideTab: 'u2027',
+      guideQuery: '',
+      guideCat: 'ALL',
+      guidePage: 1,
+      guidePageSizeOverride: null,
+
+      meta: null,        // loaded from wada2027_meta.json + Google Sheet overlay
+      drugs: [],         // all active TFDA drugs (normalized objects)
+      drugsByLic: new Map(),
+      rulesById: new Map(),
+      filteredDrugs: [],
+      directRuleHits: [],
+
+      sheetId: localStorage.getItem('ad_sheet_id') || DEFAULT_SHEET_CONFIG.sheetId,
+      gasUrl: localStorage.getItem('ad_gas_url') || DEFAULT_SHEET_CONFIG.appsScriptUrl,
+      syncSource: '內建 TFDA 2027 完整資料庫',
+      lastSyncedAt: ''
+    };
+
+    /* =========================================================================
+       DOM Helpers & Responsive Page-Size Calculation (Zero-Scroll Mobile!)
+       ========================================================================= */
+    const $ = (sel) => document.querySelector(sel);
+    const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+    const isMobile = () => window.innerWidth <= 860;
+
+    function esc(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = $('#toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+    }
+
+    function computeDynamicPageSizes() {
+      // Calculate how many cards cleanly fit inside the stage with ZERO vertical scroll & ZERO clipped borders
+      const stage = $('#searchListStage');
+      if (stage && stage.clientHeight > 120) {
+        const directH = $('#directRuleSlot').offsetHeight || 0;
+        const avail = Math.max(140, stage.clientHeight - directH - 22);
+        const cardH = isMobile() ? 74 : 76;
+        state.pageSize = Math.max(2, Math.min(isMobile() ? 6 : 12, Math.floor(avail / cardH)));
+      } else {
+        state.pageSize = isMobile() ? 4 : 8;
+      }
+    }
+
+    function computeGuidePageSize() {
+      const stage = $('#guideStage');
+      const avail = stage && stage.clientHeight > 120 ? stage.clientHeight - 20 : 420;
+      if (isMobile()) {
+        const cardH = state.guideTab === 'alts' ? 124 : 104;
+        return Math.max(2, Math.min(5, Math.floor(avail / cardH)));
+      }
+      const cols = 2;
+      const rowH = state.guideTab === 'alts' ? 136 : 116;
+      return Math.max(4, Math.min(12, Math.floor(avail / rowH) * cols));
+    }
+
+    function computeBagPageSize() {
+      const el = $('#bagListBody');
+      const avail = el && el.clientHeight > 100 ? el.clientHeight - 12 : 240;
+      return Math.max(2, Math.min(isMobile() ? 4 : 10, Math.floor(avail / 60)));
+    }
+
+    /* =========================================================================
+       Dynamic Context Verdict Engine (Recalculates live by IC/OOC + Sport P1)
+       ========================================================================= */
+    function getContextualVerdict(drug) {
+      const sc = drug.status;
+      const period = state.period;
+      const sport = state.sport;
+
+      if (sc === 'PROHIBITED_ALL') {
+        return { cls: 'ALL', badge: '🔴 任何時候禁用', short: '禁用', action: '不可使用（須事前申請 TUE 或改用安全替代藥）' };
+      }
+      if (sc === 'PROHIBITED_IC') {
+        if (period === 'IC') {
+          return { cls: 'IC', badge: '🟠 賽內禁用', short: '賽內禁用', action: '比賽期間禁用！須申請 TUE 或依洗脫期提前停藥' };
+        }
+        const isS9 = (drug.wada || '').includes('S9');
+        return {
+          cls: 'COND',
+          badge: isS9 ? '🟡 賽外允許(須算洗脫期)' : '🟢 賽外允許(賽內禁用)',
+          short: '賽外允許',
+          action: isS9 ? '賽外允許，但賽前須依 S9 給藥途徑保留 3–60 天洗脫期！' : '目前為賽外期間允許，但進入賽內（賽前一日 23:59）即屬禁用'
+        };
+      }
+      if (sc === 'CONDITIONAL') {
+        const isS3 = (drug.wada || '').includes('S3');
+        if (isS3) {
+          return { cls: 'COND', badge: '🟡 限吸入劑量上限', short: '限劑量允許', action: '吸入途徑未逾 WADA 2027 上限則允許；切勿併用 S5 利尿劑' };
+        }
+        if (period === 'OOC') {
+          return { cls: 'OK', badge: '🟢 賽外允許(賽內設閾值)', short: '賽外允許', action: '賽外不禁用；但賽前 24–72 小時建議停藥以免賽內尿液逾閾值' };
+        }
+        return { cls: 'COND', badge: '🟡 賽內逾閾值禁用', short: '賽內逾閾值', action: '賽內尿液超過閾值即判陽性，強烈建議改用允許替代成分' };
+      }
+      if (sc === 'PROHIBITED_P1') {
+        if (sport === 'P1_ALL') {
+          return { cls: 'P1', badge: '🟣 射箭/射擊全年禁用', short: 'P1 全年禁用', action: '所選運動項目（射箭/射擊）賽內外皆禁（含眼藥水），須申請 TUE' };
+        }
+        if (sport === 'P1_IC') {
+          return period === 'IC'
+            ? { cls: 'P1', badge: '🟣 P1 賽內禁用', short: 'P1 賽內禁用', action: '所選 P1 運動項目於賽內禁用乙型阻斷劑，須申請 TUE 或換藥' }
+            : { cls: 'OK', badge: '🟢 P1 賽外允許(賽內禁)', short: '賽外允許', action: '高爾夫/撞球等 P1 項目僅賽內禁用，賽前應留意停藥與半衰期' };
+        }
+        return { cls: 'P1', badge: '🟣 僅 P1 特定項目禁用', short: '一般項目允許', action: '一般運動項目（非 P1）允許使用；若為射箭/射擊/高爾夫/撞球等則屬禁用' };
+      }
+      if (sc === 'MONITORED') {
+        return { cls: 'MON', badge: '🔵 2027 監控(目前允許)', short: '監控(允許)', action: '列入 WADA 2027 監控計畫，目前非禁用物質、無須 TUE' };
+      }
+      if (sc === 'PERMITTED_EX') {
+        return { cls: 'OK', badge: '🟢 允許(屬 WADA 途徑例外)', short: '允許(例外)', action: '成分在特定途徑下獲 WADA 2027 明文排除允許（依核准劑量使用）' };
+      }
+      return { cls: 'OK', badge: '🟢 允許使用', short: '允許', action: '未檢出 WADA 2027 禁用或監控清單成分（仍請留意複方與營養品標示）' };
+    }
+
+    /* =========================================================================
+       Data Loading (Fast Local JSON + Live Google Sheet Sync Overlay)
+       ========================================================================= */
+    function normalizeDrugRow(r) {
+      // Array schema: [lic, zh, en, dosage, route, cat, ing, status, wada, rules, hits, holder, exp, u2027]
+      if (Array.isArray(r)) {
+        const obj = {
+          lic: r[0] || '',
+          zh: r[1] || '',
+          en: r[2] || '',
+          dosage: r[3] || '',
+          route: r[4] || 'oral',
+          cat: r[5] || '',
+          ing: r[6] || '',
+          status: r[7] || 'PERMITTED',
+          wada: r[8] || '',
+          rules: r[9] ? String(r[9]).split(',').filter(Boolean) : [],
+          hits: r[10] || '',
+          holder: r[11] || '',
+          exp: r[12] || '',
+          u2027: r[13] === 1 || r[13] === true || r[13] === '1',
+          customNote: ''
+        };
+        obj._q = (obj.zh + ' ' + obj.en + ' ' + obj.ing + ' ' + obj.lic + ' ' + obj.wada + ' ' + obj.hits).toUpperCase();
+        return obj;
+      }
+      // Object schema (from Google Sheet sync)
+      const routeKey = Object.keys(ROUTE_ZH).find(k => ROUTE_ZH[k] === r.route_zh) || r.route || 'oral';
+      const obj = {
+        lic: r.lic_no || r.lic || '',
+        zh: r.name_zh || r.zh || '',
+        en: r.name_en || r.en || '',
+        dosage: r.dosage_form || r.dosage || '',
+        route: routeKey,
+        cat: r.drug_cat || r.cat || '',
+        ing: r.ingredients || r.ing || '',
+        status: r.status_code || r.status || 'PERMITTED',
+        wada: r.wada_codes || r.wada || '',
+        rules: r.rule_ids ? String(r.rule_ids).split(',').filter(Boolean) : [],
+        hits: r.hit_subs || r.hits || '',
+        holder: r.holder || '',
+        exp: r.exp_date || r.exp || '',
+        u2027: Boolean(r.u2027) || /2027/.test(r.note || ''),
+        customNote: r.note || ''
+      };
+      obj._q = (obj.zh + ' ' + obj.en + ' ' + obj.ing + ' ' + obj.lic + ' ' + obj.wada + ' ' + obj.hits).toUpperCase();
+      return obj;
+    }
+
+    async function loadInitialDatabase() {
+      setSyncVisual('loading', '載入資料庫...');
+      try {
+        const [metaRes, drugsRes] = await Promise.all([
+          fetch('data/wada2027_meta.json', { cache: 'no-cache' }),
+          fetch('data/tfda_drugs.json', { cache: 'no-cache' })
+        ]);
+        if (!metaRes.ok || !drugsRes.ok) throw new Error('靜態資料庫讀取失敗');
+        const meta = await metaRes.json();
+        const drugsPayload = await drugsRes.json();
+
+        state.meta = meta;
+        rebuildRuleIndex();
+
+        const list = (drugsPayload.rows || []).map(normalizeDrugRow);
+        // Default sort: Flagged/relevant drugs with 2027 updates & high frequency first when browsing empty search
+        state.drugs = list;
+        state.drugsByLic.clear();
+        for (const d of list) state.drugsByLic.set(d.lic, d);
+
+        state.syncSource = `TFDA ${meta.tfda_sync_date} 完整庫（${list.length.toLocaleString()} 筆）`;
+        updateHeaderStats();
+        restoreBagFromStorage();
+        runSearch(true);
+        renderGuide();
+        updateCalcAll();
+        setSyncVisual('ok', '資料庫就緒');
+
+        // Attempt silent background sync with Google Sheet (if sheet is public or GAS configured)
+        syncFromGoogleSheet(true);
+      } catch (err) {
+        console.error(err);
+        setSyncVisual('warn', '離線模式');
+        $('#searchResults').innerHTML = `<div class="empty-state"><div>⚠️ 載入資料庫失敗：${esc(err.message)}</div><div style="font-size:12px;">請確認以 HTTP 伺服器或 GitHub Pages 開啟本系統。</div></div>`;
+      }
+    }
+
+    function rebuildRuleIndex() {
+      state.rulesById.clear();
+      if (!state.meta || !state.meta.rules) return;
+      for (const r of state.meta.rules) {
+        state.rulesById.set(r.rule_id, r);
+      }
+    }
+
+    function setSyncVisual(kind, label) {
+      const dot = $('#syncDot');
+      dot.className = 'sync-dot' + (kind === 'loading' ? ' loading' : kind === 'warn' ? ' warn' : '');
+      $('#syncBtnLbl').textContent = label;
+    }
+
+    function updateHeaderStats() {
+      const total = state.drugs.length;
+      const dt = (state.meta && state.meta.tfda_sync_date) || '2026-12-22';
+      $('#dbCountLbl').textContent = `TFDA 現役 ${total.toLocaleString()} 筆（同步 ${dt}）`;
+      $('#headerSub').textContent = `TFDA 最新 ${total.toLocaleString()} 筆現役藥品 × WADA 2027 禁用清單`;
+    }
+
+    /* =========================================================================
+       Google Sheets Live Sync (gviz CSV + JSONP Dual Fallback + Optional GAS)
+       ========================================================================= */
+    function parseCsvText(text) {
+      const rows = [];
+      let row = [], cell = '', inQuotes = false;
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i], next = text[i + 1];
+        if (inQuotes) {
+          if (ch === '"' && next === '"') { cell += '"'; i++; }
+          else if (ch === '"') { inQuotes = false; }
+          else { cell += ch; }
+        } else {
+          if (ch === '"') { inQuotes = true; }
+          else if (ch === ',') { row.push(cell); cell = ''; }
+          else if (ch === '\r' && next === '\n') { row.push(cell); rows.push(row); row = []; cell = ''; i++; }
+          else if (ch === '\n' || ch === '\r') { row.push(cell); rows.push(row); row = []; cell = ''; }
+          else { cell += ch; }
+        }
+      }
+      if (cell.length > 0 || row.length > 0) { row.push(cell); rows.push(row); }
+      if (rows.length < 2) return [];
+      const headers = rows[0].map(h => h.replace(/^\uFEFF/, '').trim());
+      return rows.slice(1).filter(r => r.some(c => c && c.trim())).map(r => {
+        const obj = {};
+        headers.forEach((h, idx) => { obj[h] = (r[idx] || '').trim(); });
+        return obj;
+      });
+    }
+
+    async function fetchSheetTab(sheetId, gid) {
+      const csvUrl = `https://docs.google.com/spreadsheets/d/${encodeURIComponent(sheetId)}/gviz/tq?tqx=out:csv&gid=${encodeURIComponent(gid)}`;
+      const res = await fetch(csvUrl, { mode: 'cors', cache: 'no-cache' });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const txt = await res.text();
+      if (txt.trim().startsWith('<!DOCTYPE') || txt.includes('accounts.google.com')) {
+        throw new Error('試算表尚未設為「知道連結的任何人皆可檢視」');
+      }
+      return parseCsvText(txt);
+    }
+
+    function fetchGasJsonp(url) {
+      return new Promise((resolve, reject) => {
+        const cb = '__adGasCb_' + Math.random().toString(36).slice(2);
+        const timer = setTimeout(() => { cleanup(); reject(new Error('Apps Script 連線逾時')); }, 12000);
+        const script = document.createElement('script');
+        function cleanup() { clearTimeout(timer); delete window[cb]; script.remove(); }
+        window[cb] = (data) => { cleanup(); resolve(data); };
+        script.onerror = () => { cleanup(); reject(new Error('Apps Script 載入失敗')); };
+        script.src = url + (url.includes('?') ? '&' : '?') + 'mode=all&callback=' + cb;
+        document.head.appendChild(script);
+      });
+    }
+
+    async function syncFromGoogleSheet(silent = false) {
+      if (!silent) setSyncVisual('loading', '同步中...');
+      try {
+        let cfgRows, ruleRows, altRows, matRows, drugRows;
+        if (state.gasUrl && state.gasUrl.trim()) {
+          const data = await fetchGasJsonp(state.gasUrl.trim());
+          cfgRows = data.config; ruleRows = data.rules; altRows = data.alternatives; matRows = data.matrix; drugRows = data.drugs;
+        } else {
+          const sid = state.sheetId.trim();
+          const g = DEFAULT_SHEET_CONFIG.gids;
+          [cfgRows, ruleRows, altRows, matRows, drugRows] = await Promise.all([
+            fetchSheetTab(sid, g.config),
+            fetchSheetTab(sid, g.rules),
+            fetchSheetTab(sid, g.alternatives),
+            fetchSheetTab(sid, g.matrix),
+            fetchSheetTab(sid, g.drugs)
+          ]);
+        }
+
+        if (cfgRows && cfgRows.length) state.meta.config_rows = cfgRows;
+        if (ruleRows && ruleRows.length) { state.meta.rules = ruleRows; rebuildRuleIndex(); }
+        if (altRows && altRows.length) state.meta.alternatives = altRows;
+        if (matRows && matRows.length) state.meta.p1_washout = matRows;
+
+        let mergedCount = 0;
+        if (drugRows && drugRows.length) {
+          for (const dr of drugRows) {
+            const norm = normalizeDrugRow(dr);
+            if (!norm.lic && !norm.zh) continue;
+            if (state.drugsByLic.has(norm.lic)) {
+              const existing = state.drugsByLic.get(norm.lic);
+              Object.assign(existing, norm);
+            } else {
+              state.drugs.unshift(norm);
+              if (norm.lic) state.drugsByLic.set(norm.lic, norm);
+            }
+            mergedCount++;
+          }
+        }
+
+        state.lastSyncedAt = new Date().toLocaleTimeString('zh-Hant', { hour12: false });
+        state.syncSource = `Google Sheet 雲端已同步（${mergedCount.toLocaleString()} 筆重點品項＋完整 TFDA 庫）`;
+        setSyncVisual('ok', '雲端已同步');
+        updateHeaderStats();
+        runSearch(false);
+        renderGuide();
+        renderSyncModalInfo();
+        if (!silent) showToast(`☁️ 已從 Google Sheet 同步最新資料（${mergedCount.toLocaleString()} 筆關注品項）`);
+      } catch (err) {
+        setSyncVisual('ok', '內建完整庫');
+        if (!silent) {
+          showToast('ℹ️ ' + err.message + '，維持使用完整內建資料庫');
+        }
+        renderSyncModalInfo(err.message);
+      }
+    }
+
+    /* =========================================================================
+       Search Engine (TFDA 22,973 Drugs + Direct WADA 2027 Rule Matcher)
+       ========================================================================= */
+    function runSearch(resetPage = true) {
+      if (resetPage) state.page = 1;
+      const rawQ = state.query.trim();
+      const qUpper = rawQ.toUpperCase();
+      const tokens = qUpper.split(/\s+/).filter(Boolean);
+
+      // 1. Direct WADA 2027 Rule Lookup (critical for S0 Peptides like BPC-157, SARMs, SLU-PP-332, CBD)
+      state.directRuleHits = [];
+      if (rawQ.length >= 2 && state.meta && state.meta.rules) {
+        for (const r of state.meta.rules) {
+          const hay = (r.wada_code + ' ' + r.substance_en + ' ' + r.substance_zh + ' ' + r.aliases + ' ' + r.category_zh).toUpperCase();
+          if (tokens.every(t => hay.includes(t))) {
+            state.directRuleHits.push(r);
+          }
+        }
+      }
+
+      // 2. Filter TFDA active drugs
+      const flt = state.filter;
+      const out = [];
+      for (const d of state.drugs) {
+        if (flt === 'PROHIBITED_ALL' && d.status !== 'PROHIBITED_ALL') continue;
+        if (flt === 'PROHIBITED_IC' && d.status !== 'PROHIBITED_IC') continue;
+        if (flt === 'CONDITIONAL' && d.status !== 'CONDITIONAL') continue;
+        if (flt === 'PROHIBITED_P1' && d.status !== 'PROHIBITED_P1') continue;
+        if (flt === 'MONITORED' && d.status !== 'MONITORED') continue;
+        if (flt === 'UPDATE_2027' && !d.u2027) continue;
+        if (flt === 'PERMITTED' && d.status !== 'PERMITTED' && d.status !== 'PERMITTED_EX') continue;
+
+        if (tokens.length > 0) {
+          let ok = true;
+          for (const t of tokens) {
+            if (!d._q.includes(t)) { ok = false; break; }
+          }
+          if (!ok) continue;
+        }
+        out.push(d);
+      }
+
+      // Sort: exact prefix match first, then severity rank descending
+      if (tokens.length > 0) {
+        out.sort((a, b) => {
+          const aStart = a.zh.toUpperCase().startsWith(qUpper) || a.en.toUpperCase().startsWith(qUpper) ? 1 : 0;
+          const bStart = b.zh.toUpperCase().startsWith(qUpper) || b.en.toUpperCase().startsWith(qUpper) ? 1 : 0;
+          if (aStart !== bStart) return bStart - aStart;
+          const ar = (STATUS_META[a.status] || STATUS_META.PERMITTED).rank;
+          const br = (STATUS_META[b.status] || STATUS_META.PERMITTED).rank;
+          if (ar !== br) return br - ar;
+          return a.zh.localeCompare(b.zh, 'zh-Hant');
+        });
+      } else {
+        out.sort((a, b) => {
+          if (a.u2027 !== b.u2027) return b.u2027 ? 1 : -1;
+          const ar = (STATUS_META[a.status] || STATUS_META.PERMITTED).rank;
+          const br = (STATUS_META[b.status] || STATUS_META.PERMITTED).rank;
+          if (ar !== br) return br - ar;
+          return a.zh.localeCompare(b.zh, 'zh-Hant');
+        });
+      }
+
+      state.filteredDrugs = out;
+      renderDirectRuleSlot();
+      computeDynamicPageSizes();
+      renderSearchResults();
+
+      // Auto-select first result on desktop if nothing selected
+      if (!isMobile() && out.length > 0 && (!state.selectedDrugLic || !out.some(x => x.lic === state.selectedDrugLic))) {
+        selectDrug(out[0], false);
+      } else if (!isMobile() && out.length === 0 && state.directRuleHits.length > 0) {
+        renderRuleDetailDesktop(state.directRuleHits[0]);
+      }
+    }
+
+    function renderDirectRuleSlot() {
+      const slot = $('#directRuleSlot');
+      if (!state.directRuleHits.length) {
+        slot.innerHTML = '';
+        return;
+      }
+      const r = state.directRuleHits[0];
+      const isMon = r.wada_code === 'MON';
+      slot.innerHTML = `
+        <div class="direct-rule-card ${isMon ? 'is-mon' : ''}" id="directRuleCardBtn">
+          <div class="drug-card-top">
+            <span class="drug-name-zh">⚡ WADA 2027 成分直查：${esc(r.substance_zh || r.substance_en)}</span>
+            <span class="st-badge ${isMon ? 'st-MON' : 'st-ALL'}">${esc(r.wada_code)}｜${esc(state.period === 'IC' ? r.status_ic : r.status_ooc)}</span>
+          </div>
+          <div class="drug-card-mid">
+            <span class="drug-ing-preview">${esc(r.substance_en)}</span>
+            ${r.is_2027_update ? `<span class="tag-2027">${esc(r.is_2027_update)}</span>` : ''}
+          </div>
+        </div>
+      `;
+      $('#directRuleCardBtn').addEventListener('click', () => {
+        if (isMobile()) openMobRuleDetail(r);
+        else renderRuleDetailDesktop(r);
+      });
+    }
+
+    function renderSearchResults() {
+      const box = $('#searchResults');
+      const total = state.filteredDrugs.length;
+      const ps = state.pageSize;
+      const totalPages = Math.max(1, Math.ceil(total / ps));
+      if (state.page > totalPages) state.page = totalPages;
+
+      const start = (state.page - 1) * ps;
+      const slice = state.filteredDrugs.slice(start, start + ps);
+
+      $('#searchPagerInfo').textContent = `共 ${total.toLocaleString()} 筆｜第 ${state.page}/${totalPages} 頁`;
+      $('#btnPrevPage').disabled = state.page <= 1;
+      $('#btnNextPage').disabled = state.page >= totalPages;
+
+      if (!slice.length) {
+        box.innerHTML = `
+          <div class="empty-state">
+            <div style="font-size:26px;">🔎</div>
+            <div style="font-weight:700;color:var(--text-primary);">查無符合的 TFDA 現役藥品</div>
+            <div style="font-size:12px;">${state.directRuleHits.length ? '已於上方顯示 WADA 2027 成分直查判定（如未核准胜肽或海外成分）！' : '建議改用英文學名（如 Pseudoephedrine）或縮短關鍵字再試。'}</div>
+          </div>`;
+        return;
+      }
+
+      box.innerHTML = slice.map(d => {
+        const v = getContextualVerdict(d);
+        const sel = d.lic === state.selectedDrugLic ? 'selected' : '';
+        const routeLbl = ROUTE_ZH[d.route] || d.dosage || '口服';
+        return `
+          <div class="drug-card b-${v.cls} ${sel}" data-lic="${esc(d.lic)}">
+            <div class="drug-card-top">
+              <div class="drug-name-zh" title="${esc(d.zh)}">${esc(d.zh)}</div>
+              <span class="st-badge st-${v.cls}">${esc(v.badge)}</span>
+            </div>
+            <div class="drug-card-mid">
+              <span class="drug-meta-pill">${esc(routeLbl)}</span>
+              ${d.wada ? `<span class="wada-tag">${esc(d.wada)}</span>` : ''}
+              ${d.u2027 ? `<span class="tag-2027">2027</span>` : ''}
+              <span class="drug-ing-preview" title="${esc(d.ing)}">${esc(d.ing || d.en)}</span>
+            </div>
+          </div>`;
+      }).join('');
+
+      box.querySelectorAll('.drug-card').forEach(el => {
+        el.addEventListener('click', () => {
+          const drug = state.drugsByLic.get(el.dataset.lic);
+          if (drug) selectDrug(drug, isMobile());
+        });
+      });
+
+      // Runtime Zero-Clip Auto-Fit Guard: if last card overflows box by even 1px, shrink pageSize by 1 cleanly
+      if (box.clientHeight > 80 && box.scrollHeight > box.clientHeight + 1 && state.pageSize > 2 && slice.length === state.pageSize) {
+        state.pageSize = Math.max(2, state.pageSize - 1);
+        renderSearchResults();
+      }
+    }
+
+    /* =========================================================================
+       Drug Detail Rendering (Desktop Right Pane + Mobile Segmented Drawer)
+       ========================================================================= */
+    function buildDrugDetailSections(drug) {
+      const v = getContextualVerdict(drug);
+      const routeLbl = ROUTE_ZH[drug.route] || drug.dosage;
+      const inBag = state.bag.some(x => x.lic === drug.lic);
+
+      // Matched rules
+      const matchedRules = (drug.rules || []).map(id => state.rulesById.get(id)).filter(Boolean);
+
+      // Split compound ingredients for clear ingredient-by-ingredient visual
+      const ingParts = (drug.ing || '').split(/\s*;\s*/).filter(Boolean);
+      const hitTokens = (drug.hits || '').split(/\s*,\s*/).map(s => s.trim().toUpperCase()).filter(Boolean);
+
+      const summaryHtml = `
+        <div class="detail-hero h-${v.cls}">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;">
+            <div style="min-width:0;">
+              <h2 class="detail-title">${esc(drug.zh)}</h2>
+              <div class="detail-en">${esc(drug.en)}</div>
+            </div>
+            <span class="st-badge st-${v.cls}" style="font-size:12px;padding:4px 10px;">${esc(v.badge)}</span>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:5px;">
+            <span class="drug-meta-pill">給藥途徑：${esc(routeLbl)}</span>
+            <span class="drug-meta-pill">劑型：${esc(drug.dosage || '—')}</span>
+            <span class="drug-meta-pill">${esc(drug.cat || '製劑')}</span>
+            ${drug.wada ? `<span class="wada-tag">WADA ${esc(drug.wada)}</span>` : ''}
+            ${drug.u2027 ? `<span class="tag-2027">🆕 WADA 2027 重點修訂</span>` : ''}
+          </div>
+          <div style="font-size:12.5px;font-weight:700;color:var(--text-primary);background:var(--bg-surface);border:1px solid var(--border);border-radius:8px;padding:7px 10px;">
+            💡 ${esc(v.action)}
+          </div>
+        </div>
+        <div class="verdict-grid" style="margin-bottom:10px;">
+          <div class="verdict-box">
+            <div class="verdict-lbl">🏁 賽內期間 (In-Competition)</div>
+            <div class="verdict-val" style="color:var(--st-${drug.status === 'PROHIBITED_ALL' ? 'all' : drug.status === 'PROHIBITED_IC' ? 'ic' : drug.status === 'CONDITIONAL' ? 'cond' : drug.status === 'PROHIBITED_P1' ? 'p1' : drug.status === 'MONITORED' ? 'mon' : 'ok'});">
+              ${esc(drug.status === 'PROHIBITED_ALL' || drug.status === 'PROHIBITED_IC' ? '禁止使用' : drug.status === 'CONDITIONAL' ? '依閾值／吸入上限管制' : drug.status === 'PROHIBITED_P1' ? 'P1 特定運動項目禁用' : drug.status === 'MONITORED' ? '2027 監控（目前允許）' : '允許使用')}
+            </div>
+          </div>
+          <div class="verdict-box">
+            <div class="verdict-lbl">🏋️ 賽外期間 (Out-of-Competition)</div>
+            <div class="verdict-val" style="color:var(--st-${drug.status === 'PROHIBITED_ALL' ? 'all' : drug.status === 'PROHIBITED_P1' ? 'p1' : drug.status === 'MONITORED' ? 'mon' : 'ok'});">
+              ${esc(drug.status === 'PROHIBITED_ALL' ? '禁止使用' : drug.status === 'PROHIBITED_P1' ? '射箭／射擊禁用' : drug.status === 'CONDITIONAL' && (drug.wada || '').includes('S3') ? '限吸入劑量上限' : drug.status === 'PROHIBITED_IC' && (drug.wada || '').includes('S9') ? '允許（賽前須算洗脫期）' : drug.status === 'MONITORED' ? '2027 監控（目前允許）' : '允許使用')}
+            </div>
+          </div>
+        </div>
+        ${drug.customNote ? `<div class="sec-card"><div class="sec-title"><span>📋 臨床判定重點</span></div><div style="font-size:12.5px;color:var(--text-secondary);">${esc(drug.customNote)}</div></div>` : ''}
+      `;
+
+      const ingHtml = `
+        <div class="sec-card">
+          <div class="sec-title">
+            <span>🧪 主成分逐項比對（共 ${ingParts.length || 1} 項）</span>
+            ${drug.hits ? `<span style="color:var(--st-all);font-size:11px;">命中：${esc(drug.hits)}</span>` : '<span style="color:var(--st-ok);font-size:11px;">全成分安全</span>'}
+          </div>
+          ${(ingParts.length ? ingParts : [drug.ing || '查無詳細成分欄位']).map(part => {
+            const pU = part.toUpperCase();
+            const isHit = hitTokens.some(h => h && pU.includes(h));
+            const bCls = isHit ? v.cls : 'OK';
+            return `
+              <div class="ing-item" style="${isHit ? `border-color:var(--st-${bCls.toLowerCase()}-bd);background:var(--st-${bCls.toLowerCase()}-bg);` : ''}">
+                <div class="ing-item-top">
+                  <span class="ing-name">${esc(part)}</span>
+                  <span class="st-badge st-${bCls}">${isHit ? esc(v.short) : '未列禁藥'}</span>
+                </div>
+              </div>`;
+          }).join('')}
+        </div>
+        ${matchedRules.map(r => `
+          <div class="sec-card">
+            <div class="sec-title">
+              <span>⚖️ ${esc(r.wada_code)} — ${esc(r.substance_zh)}</span>
+              ${r.is_2027_update ? `<span class="tag-2027">${esc(r.is_2027_update)}</span>` : ''}
+            </div>
+            <div style="font-size:12px;color:var(--text-secondary);line-height:1.5;">
+              <div><strong>途徑規定：</strong>${esc(r.route_rule)}</div>
+              ${r.threshold_limit && r.threshold_limit !== '不適用' && r.threshold_limit !== '無閾值' ? `<div><strong>閾值／上限：</strong>${esc(r.threshold_limit)}</div>` : ''}
+              ${r.washout_rule && r.washout_rule !== '不適用' ? `<div><strong>洗脫期參考：</strong>${esc(r.washout_rule)}</div>` : ''}
+              <div><strong>TUE 提醒：</strong>${esc(r.tue_note)}</div>
+              <div style="margin-top:4px;color:var(--text-primary);">${esc(r.clinical_note)}</div>
+            </div>
+          </div>
+        `).join('')}
+      `;
+
+      const infoHtml = `
+        <div class="sec-card">
+          <div class="sec-title"><span>🏛️ 台灣 TFDA 藥品許可證資訊</span></div>
+          <div class="meta-kv-grid">
+            <div class="meta-kv"><span class="meta-k">許可證字號</span><span class="meta-v">${esc(drug.lic)}</span></div>
+            <div class="meta-kv"><span class="meta-k">有效日期</span><span class="meta-v">${esc(drug.exp || '有效')}</span></div>
+            <div class="meta-kv"><span class="meta-k">藥品類別</span><span class="meta-v">${esc(drug.cat || '—')}</span></div>
+            <div class="meta-kv"><span class="meta-k">申請商</span><span class="meta-v">${esc(drug.holder || '—')}</span></div>
+          </div>
+        </div>
+        <div class="sec-card" style="margin-bottom:0;">
+          <div class="sec-title"><span>🛡️ 藥師臨床行動建議</span></div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            ${(drug.wada || '').includes('S9') ? `<button class="btn btn-sm btn-primary" data-jump="calc:s9">⏱️ 計算 S9 類固醇洗脫期</button>` : ''}
+            ${(drug.wada || '').includes('S3') ? `<button class="btn btn-sm btn-primary" data-jump="calc:s3">💨 檢核 S3 吸入劑劑量</button>` : ''}
+            <button class="btn btn-sm" data-jump="guide:alts">💊 查看安全替代用藥</button>
+            <a class="btn btn-sm" style="text-decoration:none;" target="_blank" rel="noopener noreferrer" href="https://mcp.fda.gov.tw/insert/pdfcasefile/${encodeURIComponent(drug.lic)}">📄 TFDA 仿單查詢</a>
+          </div>
+        </div>
+      `;
+
+      return { summaryHtml, ingHtml, infoHtml, inBag };
+    }
+
+    function selectDrug(drug, openDrawer) {
+      state.selectedDrugLic = drug.lic;
+      // Highlight card without full re-render
+      $$('#searchResults .drug-card').forEach(el => {
+        el.classList.toggle('selected', el.dataset.lic === drug.lic);
+      });
+
+      const { summaryHtml, ingHtml, infoHtml, inBag } = buildDrugDetailSections(drug);
+
+      if (!openDrawer) {
+        $('#deskDetailBody').innerHTML = summaryHtml + ingHtml + infoHtml;
+        $('#deskDetailActions').innerHTML = `
+          <button class="btn btn-sm ${inBag ? 'btn-danger' : 'btn-primary'}" id="btnToggleBagDesk">${inBag ? '✓ 已在處方袋' : '＋ 加入處方袋'}</button>
+          <button class="btn btn-sm" id="btnCopyOneDesk">📋 複製判定</button>
+        `;
+        $('#btnToggleBagDesk').onclick = () => { toggleBagDrug(drug); selectDrug(drug, false); };
+        $('#btnCopyOneDesk').onclick = () => copySingleDrugReport(drug);
+        bindJumpButtons($('#deskDetailBody'));
+      } else {
+        state.mobDetailTab = 'summary';
+        $('#mobDetailHeadTitle').textContent = drug.zh;
+        const overlay = $('#mobDetailOverlay');
+        overlay.classList.add('open');
+        overlay.setAttribute('aria-hidden', 'false');
+        const renderMobTab = () => {
+          $$('#mobDetailSubtabs .subtab-btn').forEach(b => b.classList.toggle('active', b.dataset.dtab === state.mobDetailTab));
+          const html = state.mobDetailTab === 'summary' ? summaryHtml : state.mobDetailTab === 'ing' ? ingHtml : infoHtml;
+          $('#mobDetailBody').innerHTML = html;
+          bindJumpButtons($('#mobDetailBody'), () => closeMobDetail());
+        };
+        $$('#mobDetailSubtabs .subtab-btn').forEach(b => {
+          b.onclick = () => { state.mobDetailTab = b.dataset.dtab; renderMobTab(); };
+        });
+        renderMobTab();
+
+        const renderMobFoot = () => {
+          const curInBag = state.bag.some(x => x.lic === drug.lic);
+          $('#mobDetailFoot').innerHTML = `
+            <button class="btn ${curInBag ? 'btn-danger' : 'btn-primary'}" id="btnToggleBagMob">${curInBag ? '✓ 移出處方袋' : '＋ 加入處方袋'}</button>
+            <button class="btn" id="btnCopyOneMob">📋 複製判定報告</button>
+          `;
+          $('#btnToggleBagMob').onclick = () => { toggleBagDrug(drug); renderMobFoot(); };
+          $('#btnCopyOneMob').onclick = () => copySingleDrugReport(drug);
+        };
+        renderMobFoot();
+      }
+    }
+
+    function renderRuleDetailDesktop(r) {
+      const isMon = r.wada_code === 'MON';
+      const cls = isMon ? 'MON' : r.status_ooc === '禁用' ? 'ALL' : 'IC';
+      $('#deskDetailActions').innerHTML = '';
+      $('#deskDetailBody').innerHTML = `
+        <div class="detail-hero h-${cls}">
+          <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start;">
+            <div>
+              <h2 class="detail-title">${esc(r.substance_zh)}</h2>
+              <div class="detail-en">${esc(r.substance_en)}</div>
+            </div>
+            <span class="st-badge st-${cls}">${esc(r.wada_code)}</span>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <span class="drug-meta-pill">類別：${esc(r.category_zh)}</span>
+            <span class="drug-meta-pill">${esc(r.specified_type)}</span>
+            ${r.is_2027_update ? `<span class="tag-2027">${esc(r.is_2027_update)}</span>` : ''}
+          </div>
+        </div>
+        <div class="verdict-grid" style="margin-bottom:10px;">
+          <div class="verdict-box"><div class="verdict-lbl">🏁 賽內狀態</div><div class="verdict-val">${esc(r.status_ic)}</div></div>
+          <div class="verdict-box"><div class="verdict-lbl">🏋️ 賽外狀態</div><div class="verdict-val">${esc(r.status_ooc)}</div></div>
+        </div>
+        <div class="sec-card">
+          <div class="sec-title"><span>⚖️ WADA 2027 規範細節</span></div>
+          <div style="font-size:12.5px;color:var(--text-secondary);line-height:1.55;">
+            <div><strong>途徑規定：</strong>${esc(r.route_rule)}</div>
+            <div><strong>閾值／上限：</strong>${esc(r.threshold_limit)}</div>
+            <div><strong>洗脫期：</strong>${esc(r.washout_rule)}</div>
+            <div><strong>適用運動：</strong>${esc(r.p1_sports)}</div>
+            <div><strong>TUE 說明：</strong>${esc(r.tue_note)}</div>
+            <div style="margin-top:6px;color:var(--text-primary);"><strong>臨床提醒：</strong>${esc(r.clinical_note)}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function openMobRuleDetail(r) {
+      $('#mobDetailHeadTitle').textContent = `${r.wada_code} 成分直查`;
+      const overlay = $('#mobDetailOverlay');
+      overlay.classList.add('open');
+      overlay.setAttribute('aria-hidden', 'false');
+      renderRuleDetailDesktop(r);
+      $('#mobDetailBody').innerHTML = $('#deskDetailBody').innerHTML;
+      $('#mobDetailFoot').innerHTML = `<button class="btn btn-primary" style="grid-column:1/-1;" id="btnMobRuleOk">關閉判定卡</button>`;
+      $('#btnMobRuleOk').onclick = closeMobDetail;
+    }
+
+    function closeMobDetail() {
+      const overlay = $('#mobDetailOverlay');
+      overlay.classList.remove('open');
+      overlay.setAttribute('aria-hidden', 'true');
+    }
+
+    function bindJumpButtons(root, onBeforeJump) {
+      root.querySelectorAll('[data-jump]').forEach(btn => {
+        btn.onclick = () => {
+          if (onBeforeJump) onBeforeJump();
+          const [tab, sub] = btn.dataset.jump.split(':');
+          switchTab(tab);
+          if (tab === 'calc' && sub) switchCalcTab(sub);
+          if (tab === 'guide' && sub) switchGuideTab(sub);
+        };
+      });
+    }
+
+    function copySingleDrugReport(drug) {
+      const v = getContextualVerdict(drug);
+      const sportLbl = $('#sportSelect').selectedOptions[0].textContent;
+      const periodLbl = state.period === 'IC' ? '賽內' : '賽外';
+      const txt = [
+        `【運動禁藥判定摘要｜WADA 2027】`,
+        `藥品：${drug.zh} (${drug.en})`,
+        `劑型／途徑：${drug.dosage}（${ROUTE_ZH[drug.route] || drug.route}）`,
+        `主成分：${drug.ing}`,
+        `查詢條件：${periodLbl}｜${sportLbl}`,
+        `判定結果：${v.badge}${drug.wada ? ` [${drug.wada}]` : ''}`,
+        `處置建議：${v.action}`,
+        `許可證字號：${drug.lic}`
+      ].join('\n');
+      copyText(txt, '已複製藥品判定摘要');
+    }
+
+    function copyText(text, okMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('✅ ' + okMsg)).catch(() => fallbackCopy(text, okMsg));
+      } else {
+        fallbackCopy(text, okMsg);
+      }
+    }
+
+    function fallbackCopy(text, okMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+      showToast('✅ ' + okMsg);
+    }
+
+    /* =========================================================================
+       Prescription Bag (Multi-Drug Cross-Checker + Hidden WADA Interaction Alerts)
+       ========================================================================= */
+    function saveBagToStorage() {
+      try { localStorage.setItem('ad_bag_lics', JSON.stringify(state.bag.map(d => d.lic))); } catch (_) {}
+    }
+
+    function restoreBagFromStorage() {
+      try {
+        const lics = JSON.parse(localStorage.getItem('ad_bag_lics') || '[]');
+        state.bag = lics.map(l => state.drugsByLic.get(l)).filter(Boolean);
+        updateBagBadges();
+        renderBag();
+      } catch (_) {}
+    }
+
+    function updateBagBadges() {
+      const n = state.bag.length;
+      ['#deskBagCount', '#mobBagCount'].forEach(sel => {
+        const el = $(sel);
+        el.textContent = n;
+        el.style.display = n > 0 ? 'inline-flex' : 'none';
+      });
+      $('#bagTotalTag').textContent = `${n} 項`;
+    }
+
+    function toggleBagDrug(drug) {
+      const idx = state.bag.findIndex(x => x.lic === drug.lic);
+      if (idx >= 0) {
+        state.bag.splice(idx, 1);
+        showToast(`已移出處方袋：${drug.zh}`);
+      } else {
+        state.bag.push(drug);
+        showToast(`已加入處方袋：${drug.zh}`);
+      }
+      saveBagToStorage();
+      updateBagBadges();
+      renderBag();
+    }
+
+    function renderBag() {
+      const listEl = $('#bagListBody');
+      const anaEl = $('#bagAnalysisBody');
+      const total = state.bag.length;
+      const ps = computeBagPageSize();
+      const totalPages = Math.max(1, Math.ceil(total / ps));
+      if (state.bagPage > totalPages) state.bagPage = totalPages;
+
+      $('#bagPagerInfo').textContent = `${total} 筆藥品｜第 ${state.bagPage}/${totalPages} 頁`;
+      $('#btnBagPrev').disabled = state.bagPage <= 1;
+      $('#btnBagNext').disabled = state.bagPage >= totalPages;
+
+      if (!total) {
+        listEl.innerHTML = `<div class="empty-state"><div style="font-size:26px;">📋</div><div style="font-weight:700;color:var(--text-primary);">處方袋目前為空</div><div style="font-size:12px;">可由「藥品查詢」點選「＋ 加入處方袋」，或按右上方「＋ 批次貼上」一次匯入選手整袋藥單。</div></div>`;
+        anaEl.innerHTML = `<div class="empty-state"><div style="font-size:24px;">⚡</div><div style="font-size:12.5px;">加入 1 項以上藥品後，系統將自動總評整袋風險並偵測「S5 利尿劑 × 閾值藥強制陽性」與「偽麻黃鹼重複疊加」地雷！</div></div>`;
+        return;
+      }
+
+      const slice = state.bag.slice((state.bagPage - 1) * ps, state.bagPage * ps);
+      listEl.innerHTML = `<div class="result-list">${slice.map(d => {
+        const v = getContextualVerdict(d);
+        return `
+          <div class="drug-card b-${v.cls}" style="padding:7px 9px;">
+            <div class="drug-card-top">
+              <div class="drug-name-zh">${esc(d.zh)}</div>
+              <span class="st-badge st-${v.cls}">${esc(v.short)}</span>
+              <button class="btn btn-sm" data-rm-lic="${esc(d.lic)}" style="height:22px;padding:0 6px;font-size:11px;">✕</button>
+            </div>
+            <div class="drug-card-mid">
+              <span class="drug-meta-pill">${esc(ROUTE_ZH[d.route] || d.dosage)}</span>
+              ${d.wada ? `<span class="wada-tag">${esc(d.wada)}</span>` : ''}
+              <span class="drug-ing-preview">${esc(d.ing)}</span>
+            </div>
+          </div>`;
+      }).join('')}</div>`;
+
+      listEl.querySelectorAll('[data-rm-lic]').forEach(btn => {
+        btn.onclick = (e) => {
+          e.stopPropagation();
+          const d = state.drugsByLic.get(btn.dataset.rmLic);
+          if (d) toggleBagDrug(d);
+        };
+      });
+
+      // Cross-drug Risk Analysis
+      let bannedCnt = 0, condCnt = 0, monCnt = 0, okCnt = 0;
+      let hasS5Diuretic = false;
+      let thresholdDrugs = [];
+      let pseudoDrugs = [];
+      let s9Systemic = [];
+
+      for (const d of state.bag) {
+        const v = getContextualVerdict(d);
+        if (v.cls === 'ALL' || v.cls === 'IC' || v.cls === 'P1') bannedCnt++;
+        else if (v.cls === 'COND') condCnt++;
+        else if (v.cls === 'MON') monCnt++;
+        else okCnt++;
+
+        if ((d.wada || '').includes('S5') && d.status === 'PROHIBITED_ALL') hasS5Diuretic = true;
+        if (/SALBUTAMOL|FORMOTEROL|PSEUDOEPHEDRINE|EPHEDRINE|METHYLEPHEDRINE|CATHINE/.test((d.hits || '').toUpperCase())) {
+          thresholdDrugs.push(d.zh);
+        }
+        if (/PSEUDOEPHEDRINE|EPHEDRINE|METHYLEPHEDRINE/.test((d.hits || '').toUpperCase())) {
+          pseudoDrugs.push(d.zh);
+        }
+        if ((d.wada || '').includes('S9') && d.status === 'PROHIBITED_IC') {
+          s9Systemic.push(d.zh);
+        }
+      }
+
+      const overallCls = bannedCnt > 0 ? 'ALL' : condCnt > 0 ? 'COND' : monCnt > 0 ? 'MON' : 'OK';
+      const overallMsg = bannedCnt > 0
+        ? `🚨 整袋含 ${bannedCnt} 項禁用藥品！切勿於目前情境直接使用`
+        : condCnt > 0
+        ? `⚠️ 含 ${condCnt} 項條件／閾值管制藥品，請嚴守劑量或停藥期`
+        : monCnt > 0
+        ? `ℹ️ 全數允許（含 ${monCnt} 項 2027 監控計畫成分）`
+        : `✅ 處方袋 ${total} 項藥品依目前設定全數允許使用`;
+
+      const crossAlerts = [];
+      if (hasS5Diuretic && thresholdDrugs.length > 0) {
+        crossAlerts.push(`🚨 <strong>WADA 強制陽性陷阱（S5 併用閾值藥）</strong>：處方袋同時含 S5 利尿劑與閾值成分（${esc(thresholdDrugs.join('、'))}）。依 WADA 規範，併用利尿劑時即使未達閾值亦一律判陽性，兩者皆須取得核准 TUE！`);
+      }
+      if (pseudoDrugs.length >= 2) {
+        crossAlerts.push(`⚠️ <strong>S6 麻黃鹼類複方疊加警示</strong>：偵測到 ${pseudoDrugs.length} 項藥品同含偽麻黃鹼／麻黃鹼（${esc(pseudoDrugs.join('、'))}），併用將使尿液濃度迅速突破閾值！`);
+      }
+      if (s9Systemic.length > 0) {
+        crossAlerts.push(`⏱️ <strong>S9 全身性類固醇洗脫期提醒</strong>：處方含 ${esc(s9Systemic.join('、'))}，請至「計算工具 → S9 洗脫期」核對距離比賽之最短安全天數。`);
+      }
+
+      anaEl.innerHTML = `
+        <div class="alert-box a-${overallCls}" style="margin-bottom:8px;">
+          <div style="font-weight:800;font-size:13.5px;">${overallMsg}</div>
+          <div style="font-size:11.5px;color:var(--text-secondary);">禁用 ${bannedCnt}｜條件 ${condCnt}｜監控 ${monCnt}｜允許 ${okCnt}（條件：${state.period === 'IC' ? '賽內' : '賽外'}／${esc($('#sportSelect').selectedOptions[0].textContent)}）</div>
+        </div>
+        ${crossAlerts.map(a => `<div class="alert-box a-ALL" style="margin-bottom:7px;font-size:12px;">${a}</div>`).join('')}
+        ${!crossAlerts.length ? `<div class="sec-card" style="margin-bottom:0;font-size:12px;color:var(--text-secondary);">✓ 未偵測到 S5 利尿劑×閾值藥強制陽性組合，亦無多項麻黃鹼疊加風險。可點選右上方按鈕一鍵複製諮詢報告。</div>` : ''}
+      `;
+    }
+
+    function copyBagReport(mode) {
+      if (!state.bag.length) return showToast('處方袋為空，請先加入藥品');
+      const periodLbl = state.period === 'IC' ? '賽內 (In-Competition)' : '賽外 (Out-of-Competition)';
+      const sportLbl = $('#sportSelect').selectedOptions[0].textContent;
+      const lines = [
+        `【運動禁藥處方袋檢核報告｜WADA 2027】`,
+        `檢核條件：${periodLbl}｜${sportLbl}`,
+        `共檢核 ${state.bag.length} 項藥品：`
+      ];
+      state.bag.forEach((d, idx) => {
+        const v = getContextualVerdict(d);
+        if (mode === 'line') {
+          lines.push(`${idx + 1}. ${d.zh}（${ROUTE_ZH[d.route] || d.dosage}）→ ${v.badge}`);
+          if (v.cls !== 'OK') lines.push(`   ↳ ${v.action}`);
+        } else {
+          lines.push(`${idx + 1}. ${d.zh} / ${d.en} [${d.lic}]`);
+          lines.push(`   途徑：${ROUTE_ZH[d.route] || d.dosage}｜成分：${d.ing}`);
+          lines.push(`   判定：${v.badge}${d.wada ? ' (' + d.wada + ')' : ''} — ${v.action}`);
+        }
+      });
+      lines.push(`※ 依據 WADA 2027 Prohibited List 及 TFDA 現役藥品許可證資料；實際用藥請依最新公告與專科醫師/運動禁藥諮詢藥師評估為準。`);
+      copyText(lines.join('\n'), mode === 'line' ? '已複製 LINE 衛教版報告' : '已複製藥師專業評估版報告');
+    }
+
+    function runBatchPaste() {
+      const raw = $('#batchTextarea').value.trim();
+      if (!raw) return showToast('請輸入至少一筆藥名');
+      const items = raw.split(/[\n,，;；\t]+/).map(s => s.trim()).filter(Boolean);
+      let added = 0, notFound = [];
+      for (const term of items) {
+        const tU = term.toUpperCase();
+        const found = state.drugs.find(d => d.lic.toUpperCase() === tU || d.zh.toUpperCase().includes(tU) || d.en.toUpperCase().includes(tU) || d.ing.toUpperCase().includes(tU));
+        if (found) {
+          if (!state.bag.some(x => x.lic === found.lic)) {
+            state.bag.push(found);
+            added++;
+          }
+        } else {
+          notFound.push(term);
+        }
+      }
+      saveBagToStorage();
+      updateBagBadges();
+      renderBag();
+      $('#batchModal').classList.remove('open');
+      showToast(notFound.length ? `已匯入 ${added} 項（未比對到：${notFound.slice(0, 2).join('、')}）` : `✅ 成功解析匯入 ${added} 項藥品`);
+    }
+
+    /* =========================================================================
+       Clinical Calculators (S9 Washout / S3 Inhaler / M2.2 IV Infusion)
+       ========================================================================= */
+    function initCalcDates() {
+      const today = new Date();
+      const nextWeek = new Date(today.getTime() + 7 * 86400000);
+      const fmt = d => d.toISOString().slice(0, 10);
+      $('#s9LastDate').value = fmt(today);
+      $('#s9CompDate').value = fmt(nextWeek);
+    }
+
+    function updateS9Calc() {
+      const drug = $('#s9Drug').value;
+      const route = $('#s9Route').value;
+      const lastStr = $('#s9LastDate').value;
+      const compStr = $('#s9CompDate').value;
+      const box = $('#s9ResultBox');
+
+      if (route === 'vaginal' || route === 'topical') {
+        const isVag = route === 'vaginal';
+        box.innerHTML = `
+          <div class="alert-box a-OK">
+            <div style="font-weight:800;font-size:14px;">🟢 允許途徑 — 洗脫期 0 天（免申請 TUE）</div>
+            <div style="font-size:12.5px;">${isVag ? '🆕 <strong>WADA 2027 新規亮點</strong>：陰道給藥糖皮質類固醇自 2027 年 1 月 1 日起正式列為允許途徑！' : '皮膚外用、吸入、鼻噴、眼用、耳用、肛門周圍及牙科根管給藥皆屬允許途徑。'} 依仿單核准治療劑量使用即可，賽內外均無須洗脫期。</div>
+          </div>`;
+        return;
+      }
+
+      let minDays = 3;
+      if (route === 'oral' || route === 'rectal') {
+        minDays = drug === 'triamcinolone' ? 10 : 3;
+      } else if (route === 'local_inj') {
+        minDays = (drug === 'triamcinolone' || drug === 'prednisolone') ? 10 : 3;
+      } else if (route === 'im') {
+        minDays = drug === 'triamcinolone' ? 60 : drug === 'prednisolone' ? 10 : 5;
+      } else if (route === 'iv') {
+        minDays = drug === 'triamcinolone' ? 10 : 5;
+      }
+
+      let statusHtml = '';
+      if (lastStr && compStr) {
+        const lastD = new Date(lastStr + 'T00:00:00');
+        const compD = new Date(compStr + 'T00:00:00');
+        // In-competition starts 23:59 the day before competition (~compD)
+        const diffDays = Math.floor((compD - lastD) / 86400000);
+        const safeCompDate = new Date(lastD.getTime() + (minDays + 1) * 86400000).toISOString().slice(0, 10);
+        const isSafe = diffDays >= minDays;
+
+        statusHtml = `
+          <div class="alert-box ${isSafe ? 'a-OK' : 'a-ALL'}">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+              <span style="font-weight:800;font-size:14px;">${isSafe ? '🟢 符合最短洗脫期' : '🔴 洗脫期不足！有賽內陽性風險'}</span>
+              <span class="st-badge ${isSafe ? 'st-OK' : 'st-ALL'}">最短洗脫期：${minDays} 天</span>
+            </div>
+            <div style="font-size:12.5px;line-height:1.5;">
+              距離比賽日共有 <strong>${diffDays} 天</strong>（WADA 建議至少 <strong>${minDays} 天</strong>；最快安全參賽日為 <strong>${safeCompDate}</strong>）。<br/>
+              ${isSafe ? '✅ 依一般劑型評估已過標準洗脫期；但若使用<strong>長效緩釋劑型</strong>吸收時間可能延長，仍建議保留處方病歷備查。' : '🚨 距離比賽不足洗脫天數！若具明確醫療需求，請立即備妥病歷評估申請 <strong>事前或回溯 TUE</strong>。'}
+            </div>
+          </div>`;
+      }
+      box.innerHTML = statusHtml;
+    }
+
+    function updateS3Calc() {
+      const drug = $('#s3Drug').value;
+      const perPuff = parseFloat($('#s3PerPuff').value) || 0;
+      const pWin = parseFloat($('#s3PuffsWindow').value) || 0;
+      const p24 = parseFloat($('#s3Puffs24').value) || 0;
+      const withDiuretic = $('#s3WithDiuretic').value === 'yes';
+
+      const limits = {
+        salbutamol: { max24: 1600, maxWin: 600, winH: 8, defPuff: 100, note: '尿液閾值 > 1000 ng/mL 即判陽性' },
+        formoterol: { max24: 54, maxWin: 36, winH: 12, defPuff: 4.5, note: '尿液閾值 > 40 ng/mL 即判陽性（依輸出劑量）' },
+        salmeterol: { max24: 200, maxWin: 100, winH: 8, defPuff: 25, note: '2026/2027 新規：每 8 小時不得超過 100 mcg' },
+        vilanterol: { max24: 25, maxWin: 25, winH: 24, defPuff: 25, note: '24 小時上限 25 mcg（每日 1 吸）' }
+      };
+      const cfg = limits[drug];
+      $('#s3WindowLbl').textContent = cfg.winH === 24 ? '單次最高吸數' : `任 ${cfg.winH} 小時內吸數`;
+
+      const doseWin = +(perPuff * pWin).toFixed(1);
+      const dose24 = +(perPuff * p24).toFixed(1);
+      const overWin = doseWin > cfg.maxWin;
+      const over24 = dose24 > cfg.max24;
+      const fail = withDiuretic || overWin || over24;
+
+      $('#s3ResultBox').innerHTML = `
+        <div class="alert-box ${fail ? 'a-ALL' : 'a-OK'}">
+          <div style="font-weight:800;font-size:14px;">${withDiuretic ? '🔴 併用 S5 利尿劑 — 任何劑量一律判陽性！' : fail ? '🔴 超過 WADA 2027 吸入劑上限！須申請 TUE' : '🟢 符合 WADA 2027 允許吸入劑量上限'}</div>
+          <div style="font-size:12.5px;line-height:1.5;">
+            • ${cfg.winH} 小時劑量：<strong>${doseWin} mcg</strong> ／ 上限 ${cfg.maxWin} mcg ${overWin ? '（❌ 超標）' : '（✓ 符合）'}<br/>
+            • 24 小時總量：<strong>${dose24} mcg</strong> ／ 上限 ${cfg.max24} mcg ${over24 ? '（❌ 超標）' : '（✓ 符合）'}<br/>
+            • ${esc(cfg.note)}
+          </div>
+        </div>`;
+    }
+
+    function updateIvCalc() {
+      const vol = parseFloat($('#ivVol').value) || 0;
+      const setting = $('#ivSetting').value;
+      const hasBanned = $('#ivHasBanned').value === 'yes';
+
+      let cls = 'a-OK', title = '🟢 符合 M2.2 靜脈輸液容積規範', desc = `12 小時內總量 ${vol} mL（≤ 100 mL 上限）且不含禁用成分，無須申請 TUE。`;
+      if (hasBanned) {
+        cls = 'a-ALL';
+        title = '🔴 含禁用成分 — 須申請 TUE！';
+        desc = '無論點滴容積大小，只要輸液中含有 WADA 禁用物質（如注射類固醇 S9、利尿劑 S5 等），均須依規定申請 TUE。';
+      } else if (vol > 100 && setting === 'clinic') {
+        cls = 'a-ALL';
+        title = '🔴 違反 M2.2 禁用方法（＞100 mL / 12h）！';
+        desc = `每 12 小時靜脈輸液超過 100 mL（目前 ${vol} mL）於非醫院治療／手術／臨床診斷情境（例如一般診所打營養針、退燒或補水點滴）屬「任何時候禁用」，即使全為生理食鹽水亦然！`;
+      } else if (vol > 100 && setting === 'hospital') {
+        cls = 'a-COND';
+        title = '🟡 醫院合法醫療豁免（請保留完整醫院病歷）';
+        desc = `於醫院治療、手術或臨床診斷檢驗過程中合法接受之 >100 mL 靜脈輸液屬 M2.2 例外允許，但務必保留醫院就醫紀錄、醫囑與檢驗單備查！`;
+      }
+      $('#ivResultBox').innerHTML = `<div class="alert-box ${cls}"><div style="font-weight:800;font-size:14px;">${title}</div><div style="font-size:12.5px;line-height:1.5;">${desc}</div></div>`;
+    }
+
+    function updateCalcAll() {
+      updateS9Calc();
+      updateS3Calc();
+      updateIvCalc();
+    }
+
+    /* =========================================================================
+       Tab 4: WADA 2027 Guide & Safe Alternatives (Paginated Zero-Scroll)
+       ========================================================================= */
+    function renderGuide(resetPage = false) {
+      if (resetPage) { state.guidePage = 1; state.guidePageSizeOverride = null; }
+      if (!state.meta) return;
+
+      const tab = state.guideTab;
+      const filterHead = $('#guideFilterHead');
+      const catSel = $('#guideCatFilter');
+      filterHead.style.display = tab === 'u2027' ? 'none' : 'flex';
+      catSel.style.display = tab === 'rules' ? 'block' : 'none';
+
+      const q = state.guideQuery.trim().toUpperCase();
+      let items = [];
+
+      if (tab === 'u2027') {
+        items = (state.meta.config_rows || []).filter(r => r.section === 'UPDATE_2027');
+      } else if (tab === 'rules') {
+        items = (state.meta.rules || []).filter(r => {
+          if (state.guideCat !== 'ALL') {
+            if (state.guideCat === 'M' && !r.wada_code.startsWith('M')) return false;
+            else if (state.guideCat !== 'M' && !r.wada_code.startsWith(state.guideCat)) return false;
+          }
+          if (!q) return true;
+          return (r.wada_code + ' ' + r.category_zh + ' ' + r.substance_en + ' ' + r.substance_zh + ' ' + r.aliases + ' ' + r.clinical_note).toUpperCase().includes(q);
+        });
+      } else if (tab === 'alts') {
+        items = (state.meta.alternatives || []).filter(a => !q || (a.symptom + ' ' + a.risk_ingredients + ' ' + a.safe_alternatives + ' ' + a.clinical_tip).toUpperCase().includes(q));
+      } else if (tab === 'p1') {
+        items = (state.meta.p1_washout || []).filter(m => !q || (m.item_name + ' ' + m.scope + ' ' + m.value_rule + ' ' + m.note).toUpperCase().includes(q));
+      }
+
+      const ps = state.guidePageSizeOverride || computeGuidePageSize();
+      const totalPages = Math.max(1, Math.ceil(items.length / ps));
+      if (state.guidePage > totalPages) state.guidePage = totalPages;
+      const slice = items.slice((state.guidePage - 1) * ps, state.guidePage * ps);
+
+      $('#guidePagerInfo').textContent = `共 ${items.length} 筆｜第 ${state.guidePage}/${totalPages} 頁`;
+      $('#btnGuidePrev').disabled = state.guidePage <= 1;
+      $('#btnGuideNext').disabled = state.guidePage >= totalPages;
+
+      const grid = $('#guideCards');
+      if (!slice.length) {
+        grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">查無符合資料</div>`;
+        return;
+      }
+
+      if (tab === 'u2027') {
+        grid.innerHTML = slice.map(r => `
+          <div class="guide-card">
+            <div class="guide-card-head">
+              <span class="guide-card-title">${esc(r.title)}</span>
+              <span class="tag-2027">${esc(r.value)}</span>
+            </div>
+            <div class="guide-card-desc">${esc(r.detail)}</div>
+          </div>`).join('');
+      } else if (tab === 'rules') {
+        grid.innerHTML = slice.map(r => {
+          const isMon = r.wada_code === 'MON';
+          const cls = isMon ? 'MON' : r.wada_code === 'P1' ? 'P1' : r.status_ooc === '禁用' ? 'ALL' : r.status_ic.includes('允許') ? 'OK' : 'IC';
+          return `
+            <div class="guide-card" style="cursor:pointer;" data-rule-id="${esc(r.rule_id)}">
+              <div class="guide-card-head">
+                <span class="guide-card-title">${esc(r.substance_zh)}</span>
+                <span class="st-badge st-${cls}">${esc(r.wada_code)}</span>
+              </div>
+              <div style="font-size:11px;font-family:var(--font-mono);color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(r.substance_en)}</div>
+              <div class="guide-card-desc">${esc(r.clinical_note)}</div>
+            </div>`;
+        }).join('');
+        grid.querySelectorAll('[data-rule-id]').forEach(el => {
+          el.onclick = () => {
+            const rule = state.rulesById.get(el.dataset.ruleId);
+            if (!rule) return;
+            if (isMobile()) openMobRuleDetail(rule);
+            else { switchTab('search'); renderRuleDetailDesktop(rule); }
+          };
+        });
+      } else if (tab === 'alts') {
+        grid.innerHTML = slice.map(a => `
+          <div class="guide-card">
+            <div class="guide-card-head">
+              <span class="guide-card-title">💊 ${esc(a.symptom)}</span>
+              <span class="st-badge st-OK">安全替代</span>
+            </div>
+            <div style="font-size:11.5px;color:var(--st-all);font-weight:600;">🚫 避開：${esc(a.risk_ingredients)}</div>
+            <div style="font-size:11.5px;color:var(--st-ok);font-weight:700;">✅ 建議：${esc(a.safe_alternatives)}</div>
+            <div class="guide-card-desc">${esc(a.clinical_tip)}</div>
+          </div>`).join('');
+      } else if (tab === 'p1') {
+        grid.innerHTML = slice.map(m => {
+          const cls = m.matrix_type === 'P1_SPORT' ? 'P1' : m.matrix_type === 'S9_WASHOUT' ? 'IC' : 'OK';
+          return `
+            <div class="guide-card">
+              <div class="guide-card-head">
+                <span class="guide-card-title">${esc(m.item_name)}</span>
+                <span class="st-badge st-${cls}">${esc(m.value_rule)}</span>
+              </div>
+              <div style="font-size:11.5px;font-weight:600;color:var(--text-secondary);">適用範圍：${esc(m.scope)}</div>
+              <div class="guide-card-desc">${esc(m.note)}</div>
+            </div>`;
+        }).join('');
+      }
+
+      // Runtime Zero-Clip Auto-Fit Guard for Guide Cards
+      const minPs = isMobile() ? 1 : 2;
+      const step = isMobile() ? 1 : 2;
+      if (grid.clientHeight > 80 && grid.scrollHeight > grid.clientHeight + 1 && ps > minPs && slice.length === ps) {
+        state.guidePageSizeOverride = Math.max(minPs, ps - step);
+        renderGuide(false);
+      }
+    }
+
+    /* =========================================================================
+       Sync Modal Info Rendering
+       ========================================================================= */
+    function renderSyncModalInfo(errMsg) {
+      const s = (state.meta && state.meta.stats) || {};
+      $('#syncKpiStrip').innerHTML = `
+        <div class="kpi-box"><div class="kpi-num" style="color:var(--brand-accent);">${(state.drugs.length || 0).toLocaleString()}</div><div class="kpi-lbl">TFDA 現役品項</div></div>
+        <div class="kpi-box"><div class="kpi-num" style="color:var(--st-all);">${(s.PROHIBITED_ALL || 0).toLocaleString()}</div><div class="kpi-lbl">全年禁用</div></div>
+        <div class="kpi-box"><div class="kpi-num" style="color:var(--st-ic);">${((s.PROHIBITED_IC || 0) + (s.CONDITIONAL || 0)).toLocaleString()}</div><div class="kpi-lbl">賽內/條件</div></div>
+        <div class="kpi-box"><div class="kpi-num" style="color:var(--st-mon);">${(s.MONITORED || 0).toLocaleString()}</div><div class="kpi-lbl">2027 監控</div></div>
+      `;
+      $('#inputSheetId').value = state.sheetId;
+      $('#inputGasUrl').value = state.gasUrl;
+      $('#openSheetLink').href = `https://docs.google.com/spreadsheets/d/${encodeURIComponent(state.sheetId)}/edit`;
+      $('#syncStateBadge').textContent = state.lastSyncedAt ? '雲端即時連動' : '完整內建庫運作中';
+      $('#syncStatusText').innerHTML = `
+        <div><strong>目前資料來源：</strong>${esc(state.syncSource)}</div>
+        <div><strong>WADA 清單版本：</strong>2027 Prohibited List（2027-01-01 生效）</div>
+        ${state.lastSyncedAt ? `<div><strong>最近雲端同步：</strong>${esc(state.lastSyncedAt)}</div>` : ''}
+        ${errMsg ? `<div style="color:var(--st-cond);margin-top:3px;">⚠️ 雲端直連提示：${esc(errMsg)}</div>` : ''}
+      `;
+    }
+
+    /* =========================================================================
+       Navigation & Event Binding
+       ========================================================================= */
+    function switchTab(tab) {
+      state.tab = tab;
+      $$('.tab-view').forEach(s => s.classList.toggle('active', s.id === 'tab-' + tab));
+      $$('.desk-nav-btn, .mob-nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      // Show context bar on Search & Bag for clean consistency and extra vertical space on Calc & Guide on mobile
+      $('#contextBar').style.display = (isMobile() && (tab === 'calc' || tab === 'guide')) ? 'none' : 'flex';
+      requestAnimationFrame(() => {
+        if (tab === 'search') { computeDynamicPageSizes(); renderSearchResults(); }
+        if (tab === 'bag') renderBag();
+        if (tab === 'guide') renderGuide(false);
+      });
+    }
+
+    function switchCalcTab(sub) {
+      state.calcTab = sub;
+      $$('#calcSubtabs .subtab-btn').forEach(b => b.classList.toggle('active', b.dataset.calc === sub));
+      $$('.calc-pane').forEach(p => p.style.display = p.id === 'calc-' + sub ? 'block' : 'none');
+      updateCalcAll();
+    }
+
+    function switchGuideTab(sub) {
+      state.guideTab = sub;
+      state.guidePage = 1;
+      state.guidePageSizeOverride = null;
+      $$('#guideSubtabs .subtab-btn').forEach(b => b.classList.toggle('active', b.dataset.guide === sub));
+      renderGuide(true);
+    }
+
+    function applyTheme(dark) {
+      document.documentElement.classList.toggle('dark', dark);
+      $('#themeIcon').textContent = dark ? '☀️' : '🌙';
+      try { localStorage.setItem('ad_theme', dark ? 'dark' : 'light'); } catch (_) {}
+    }
+
+    function bindEvents() {
+      // Theme
+      applyTheme(localStorage.getItem('ad_theme') === 'dark');
+      $('#btnTheme').onclick = () => applyTheme(!document.documentElement.classList.contains('dark'));
+
+      // Nav tabs
+      $$('.desk-nav-btn, .mob-nav-btn').forEach(b => b.onclick = () => switchTab(b.dataset.tab));
+
+      // Period & Sport context
+      $$('.seg-btn[data-period]').forEach(b => {
+        b.onclick = () => {
+          state.period = b.dataset.period;
+          $$('.seg-btn[data-period]').forEach(x => x.classList.toggle('active', x.dataset.period === state.period));
+          renderSearchResults();
+          renderDirectRuleSlot();
+          renderBag();
+          if (state.selectedDrugLic && !isMobile()) {
+            const d = state.drugsByLic.get(state.selectedDrugLic);
+            if (d) selectDrug(d, false);
+          }
+        };
+      });
+
+      $('#sportSelect').onchange = (e) => {
+        state.sport = e.target.value;
+        renderSearchResults();
+        renderBag();
+        if (state.selectedDrugLic && !isMobile()) {
+          const d = state.drugsByLic.get(state.selectedDrugLic);
+          if (d) selectDrug(d, false);
+        }
+      };
+
+      // Search input (debounced)
+      let sTimer = null;
+      $('#searchInput').addEventListener('input', (e) => {
+        state.query = e.target.value;
+        $('#btnClearSearch').classList.toggle('show', state.query.length > 0);
+        clearTimeout(sTimer);
+        sTimer = setTimeout(() => runSearch(true), 90);
+      });
+
+      $('#btnClearSearch').onclick = () => {
+        state.query = '';
+        $('#searchInput').value = '';
+        $('#btnClearSearch').classList.remove('show');
+        runSearch(true);
+        $('#searchInput').focus();
+      };
+
+      // Filter chips
+      $$('#statusFilterRow .filter-chip').forEach(ch => {
+        ch.onclick = () => {
+          state.filter = ch.dataset.filter;
+          $$('#statusFilterRow .filter-chip').forEach(x => x.classList.toggle('active', x === ch));
+          runSearch(true);
+        };
+      });
+
+      // Quick search chips
+      $$('#quickSearchRow .quick-chip').forEach(ch => {
+        ch.onclick = () => {
+          state.query = ch.dataset.q;
+          state.filter = 'ALL';
+          $$('#statusFilterRow .filter-chip').forEach(x => x.classList.toggle('active', x.dataset.filter === 'ALL'));
+          $('#searchInput').value = state.query;
+          $('#btnClearSearch').classList.add('show');
+          runSearch(true);
+        };
+      });
+
+      // Pagination
+      $('#btnPrevPage').onclick = () => { if (state.page > 1) { state.page--; renderSearchResults(); } };
+      $('#btnNextPage').onclick = () => { state.page++; renderSearchResults(); };
+      $('#btnBagPrev').onclick = () => { if (state.bagPage > 1) { state.bagPage--; renderBag(); } };
+      $('#btnBagNext').onclick = () => { state.bagPage++; renderBag(); };
+      $('#btnGuidePrev').onclick = () => { if (state.guidePage > 1) { state.guidePage--; renderGuide(false); } };
+      $('#btnGuideNext').onclick = () => { state.guidePage++; renderGuide(false); };
+
+      // Mobile detail close
+      $('#btnCloseMobDetail').onclick = closeMobDetail;
+
+      // Bag actions
+      $('#btnClearBag').onclick = () => {
+        if (!state.bag.length) return;
+        state.bag = [];
+        saveBagToStorage();
+        updateBagBadges();
+        renderBag();
+        showToast('已清空處方袋');
+      };
+      $('#btnCopyBagLine').onclick = () => copyBagReport('line');
+      $('#btnCopyBagPro').onclick = () => copyBagReport('pro');
+      $('#btnOpenBatchPaste').onclick = () => $('#batchModal').classList.add('open');
+      $('#btnCloseBatchModal').onclick = () => $('#batchModal').classList.remove('open');
+      $('#btnBatchSample').onclick = () => { $('#batchTextarea').value = '普拿疼伏冒\n康速龍\n心律錠\nTraceton\n胰妥讚'; };
+      $('#btnRunBatch').onclick = runBatchPaste;
+
+      // Calculators
+      $$('#calcSubtabs .subtab-btn').forEach(b => b.onclick = () => switchCalcTab(b.dataset.calc));
+      ['#s9Drug', '#s9Route', '#s9LastDate', '#s9CompDate'].forEach(s => $(s).onchange = updateS9Calc);
+      $('#s3Drug').onchange = () => {
+        const defs = { salbutamol: 100, formoterol: 4.5, salmeterol: 25, vilanterol: 25 };
+        $('#s3PerPuff').value = defs[$('#s3Drug').value] || 100;
+        updateS3Calc();
+      };
+      ['#s3PerPuff', '#s3PuffsWindow', '#s3Puffs24', '#s3WithDiuretic'].forEach(s => {
+        $(s).oninput = updateS3Calc;
+        $(s).onchange = updateS3Calc;
+      });
+      ['#ivVol', '#ivSetting', '#ivHasBanned'].forEach(s => {
+        $(s).oninput = updateIvCalc;
+        $(s).onchange = updateIvCalc;
+      });
+
+      // Guide
+      $$('#guideSubtabs .subtab-btn').forEach(b => b.onclick = () => switchGuideTab(b.dataset.guide));
+      $('#guideSearch').oninput = (e) => { state.guideQuery = e.target.value; renderGuide(true); };
+      $('#guideCatFilter').onchange = (e) => { state.guideCat = e.target.value; renderGuide(true); };
+
+      // Sync Modal
+      $('#btnSyncModal').onclick = () => { renderSyncModalInfo(); $('#syncModal').classList.add('open'); };
+      $('#btnCloseSyncModal').onclick = () => $('#syncModal').classList.remove('open');
+      $('#btnDoSync').onclick = () => {
+        state.sheetId = $('#inputSheetId').value.trim() || DEFAULT_SHEET_CONFIG.sheetId;
+        state.gasUrl = $('#inputGasUrl').value.trim();
+        localStorage.setItem('ad_sheet_id', state.sheetId);
+        localStorage.setItem('ad_gas_url', state.gasUrl);
+        syncFromGoogleSheet(false);
+      };
+      $('#btnClearCache').onclick = () => {
+        localStorage.removeItem('ad_sheet_id');
+        localStorage.removeItem('ad_gas_url');
+        state.sheetId = DEFAULT_SHEET_CONFIG.sheetId;
+        state.gasUrl = '';
+        renderSyncModalInfo();
+        showToast('已重設為預設雲端試算表設定');
+      };
+
+      // Close modals on backdrop click or Esc
+      ['#batchModal', '#syncModal'].forEach(sel => {
+        $(sel).addEventListener('click', (e) => { if (e.target === $(sel)) $(sel).classList.remove('open'); });
+      });
+
+      // Keyboard shortcuts
+      document.addEventListener('keydown', (e) => {
+        if ((e.key === '/' || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k')) && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+          e.preventDefault();
+          switchTab('search');
+          $('#searchInput').focus();
+        }
+        if (e.key === 'Escape') {
+          closeMobDetail();
+          $('#batchModal').classList.remove('open');
+          $('#syncModal').classList.remove('open');
+        }
+      });
+
+      // Recalculate zero-scroll page sizes on resize
+      let rTimer = null;
+      window.addEventListener('resize', () => {
+        clearTimeout(rTimer);
+        rTimer = setTimeout(() => {
+          $('#contextBar').style.display = (isMobile() && (state.tab === 'calc' || state.tab === 'guide')) ? 'none' : 'flex';
+          state.guidePageSizeOverride = null;
+          computeDynamicPageSizes();
+          renderSearchResults();
+          if (state.tab === 'bag') renderBag();
+          if (state.tab === 'guide') renderGuide(false);
+        }, 120);
+      });
+    }
+
+    initCalcDates();
+    bindEvents();
+    loadInitialDatabase();
+  })();
+  </script>
+</body>
+</html>
