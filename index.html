@@ -386,19 +386,13 @@
       width: 100%;
       min-width: 0;
       height: 30px;
-      padding: 0 26px 0 9px;
+      padding: 0 8px;
       border-radius: 8px;
       border: 1px solid var(--border);
       background-color: var(--bg-surface);
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-      background-repeat: no-repeat;
-      background-position: right 8px center;
       color: var(--text-primary);
       font-size: 12.5px;
       font-weight: 600;
-      appearance: none;
-      -webkit-appearance: none;
-      -moz-appearance: none;
       outline: none;
       white-space: nowrap;
       overflow: hidden;
@@ -1048,16 +1042,10 @@
     }
 
     select.ctrl {
-      appearance: none;
-      -webkit-appearance: none;
-      -moz-appearance: none;
-      padding-right: 26px;
+      padding: 0 8px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-      background-repeat: no-repeat;
-      background-position: right 8px center;
     }
 
     .ctrl:focus {
@@ -1430,7 +1418,7 @@
       .form-grid { gap: 7px; }
       .field.mob-full { grid-column: 1 / -1; }
       .ctrl { height: 33px; font-size: 13px; padding: 0 8px; }
-      select.ctrl { padding-right: 24px; }
+      select.ctrl { padding: 0 6px; }
       .chip-row.single-line {
         flex-wrap: nowrap;
         overflow-x: auto;
@@ -1799,7 +1787,7 @@
         <div class="panel" style="flex:1 1 auto;min-height:0;">
           <div class="panel-head" id="guideFilterHead" style="display:none;flex-direction:row;align-items:center;gap:8px;">
             <input type="text" id="guideSearch" class="ctrl" style="height:32px;flex:1 1 auto;" placeholder="篩選類別、成分、症狀或運動項目..." />
-            <select id="guideCatFilter" class="ctrl" style="height:32px;width:130px;flex:0 0 auto;display:none;">
+            <select id="guideCatFilter" class="ctrl" style="height:32px;width:138px;flex:0 0 auto;display:none;">
               <option value="ALL">全部類別</option>
               <option value="S0">S0 未核准</option>
               <option value="S1">S1 同化性</option>
