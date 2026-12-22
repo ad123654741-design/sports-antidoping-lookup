@@ -10,7 +10,7 @@ const SHEET_NAMES = {
   rules: 'WADA2027規則庫',
   drugs: '台灣TFDA禁藥與關注品項',
   alternatives: '常見症狀安全替代用藥',
-  matrix: 'P1項目與洗脫期規範'
+  matrix: 'P1項目與Washout規範'
 };
 
 function onOpen() {
